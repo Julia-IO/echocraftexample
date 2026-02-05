@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -57,6 +61,33 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // ECHOCRAFT custom colors
+        cyan: {
+          DEFAULT: "hsl(187 94% 43%)",
+          50: "hsl(187 94% 95%)",
+          100: "hsl(187 94% 85%)",
+          200: "hsl(187 94% 75%)",
+          300: "hsl(187 94% 65%)",
+          400: "hsl(187 94% 53%)",
+          500: "hsl(187 94% 43%)",
+          600: "hsl(187 94% 35%)",
+          700: "hsl(187 94% 28%)",
+          800: "hsl(187 94% 20%)",
+          900: "hsl(187 94% 12%)",
+        },
+        violet: {
+          DEFAULT: "hsl(263 70% 50%)",
+          50: "hsl(263 70% 95%)",
+          100: "hsl(263 70% 85%)",
+          200: "hsl(263 70% 75%)",
+          300: "hsl(263 70% 65%)",
+          400: "hsl(263 70% 55%)",
+          500: "hsl(263 70% 50%)",
+          600: "hsl(263 70% 42%)",
+          700: "hsl(263 70% 35%)",
+          800: "hsl(263 70% 25%)",
+          900: "hsl(263 70% 15%)",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,25 +96,32 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-in-left": {
+          from: { opacity: "0", transform: "translateX(-20px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "scale-in": {
+          from: { opacity: "0", transform: "scale(0.95)" },
+          to: { opacity: "1", transform: "scale(1)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.5s ease-out forwards",
+        "slide-in-left": "slide-in-left 0.5s ease-out forwards",
+        "scale-in": "scale-in 0.3s ease-out forwards",
       },
     },
   },
