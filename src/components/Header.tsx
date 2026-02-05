@@ -2,6 +2,7 @@ import { strings } from "@/lib/strings";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -27,6 +28,9 @@ export function Header() {
             <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.pricing}
             </a>
+            <Link to="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
+              {navigation.blog}
+            </Link>
             <a href="#download" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.download}
             </a>
@@ -62,6 +66,9 @@ export function Header() {
               <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.pricing}
               </a>
+              <Link to="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
+                {navigation.blog}
+              </Link>
               <a href="#download" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.download}
               </a>
