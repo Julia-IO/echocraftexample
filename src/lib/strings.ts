@@ -11,6 +11,7 @@ export const strings = {
   navigation: {
     features: "Features",
     pricing: "Pricing",
+    blog: "Blog",
     download: "Download",
     signIn: "Sign In",
     getStarted: "Get Started Free"
