@@ -234,7 +234,7 @@ export const strings = {
       },
       resources: {
         title: "Resources",
-        links: ["Documentation", "Tutorials", "Blog", "Community"]
+        links: ["Documentation", "Tutorials", "Community"]
       },
       company: {
         title: "Company",

@@ -1,4 +1,5 @@
 import { strings } from "@/lib/strings";
+import { Link } from "react-router-dom";
 
 export function Footer() {
   const { brand, footer } = strings;
@@ -45,6 +46,11 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Blog
+                </Link>
+              </li>
             </ul>
           </div>
 
