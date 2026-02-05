@@ -28,15 +28,6 @@ export function Header() {
             <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.pricing}
             </a>
-            <Link to="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-              Documentation
-            </Link>
-            <Link to="/tutorials" className="text-muted-foreground hover:text-foreground transition-colors">
-              Tutorials
-            </Link>
-            <Link to="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
-              {navigation.blog}
-            </Link>
             <a href="#download" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.download}
             </a>
@@ -72,15 +63,6 @@ export function Header() {
               <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.pricing}
               </a>
-              <Link to="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                Documentation
-              </Link>
-              <Link to="/tutorials" className="text-muted-foreground hover:text-foreground transition-colors">
-                Tutorials
-              </Link>
-              <Link to="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
-                {navigation.blog}
-              </Link>
               <a href="#download" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.download}
               </a>
