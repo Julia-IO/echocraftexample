@@ -39,17 +39,25 @@ export function Footer() {
           <div>
             <h4 className="font-display font-semibold text-foreground mb-4">{footer.sections.resources.title}</h4>
             <ul className="space-y-2">
-              {footer.sections.resources.links.map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {link}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <Link to="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Documentation
+                </Link>
+              </li>
+              <li>
+                <Link to="/tutorials" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Tutorials
+                </Link>
+              </li>
               <li>
                 <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Blog
                 </Link>
+              </li>
+              <li>
+                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Community
+                </a>
               </li>
             </ul>
           </div>
