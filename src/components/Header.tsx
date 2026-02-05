@@ -22,13 +22,13 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="/#features" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.features}
             </a>
-            <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="/#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.pricing}
             </a>
-            <a href="#download" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="/#download" className="text-muted-foreground hover:text-foreground transition-colors">
               {navigation.download}
             </a>
           </nav>
@@ -57,13 +57,13 @@ export function Header() {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-border">
             <nav className="flex flex-col gap-4">
-              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="/#features" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.features}
               </a>
-              <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="/#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.pricing}
               </a>
-              <a href="#download" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="/#download" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.download}
               </a>
               <div className="flex flex-col gap-2 pt-4 border-t border-border">
