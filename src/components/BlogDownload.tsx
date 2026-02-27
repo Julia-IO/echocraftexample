@@ -1,12 +1,12 @@
 import { generateBlogHTML } from "@/lib/blogStrings";
 import { useLocale } from "@/lib/localeContext";
 import { Button } from "@/components/ui/button";
-import { Download, Upload, FileCode } from "lucide-react";
+import { Download, Upload, FileCode, Trash2 } from "lucide-react";
 import { useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 export function BlogDownload() {
-  const { blogStrings, uploadTranslation } = useLocale();
+  const { blogStrings, uploadTranslation, clearTranslation } = useLocale();
   const { download } = blogStrings;
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
@@ -54,6 +54,10 @@ export function BlogDownload() {
               <Button size="lg" variant="outline" onClick={() => fileInputRef.current?.click()}>
                 <Upload className="mr-2 h-5 w-5" />
                 Upload Translation
+              </Button>
+              <Button size="lg" variant="destructive" onClick={() => { clearTranslation('blog'); toast({ title: "Translation cleared", description: "Blog translation has been reset to English." }); }}>
+                <Trash2 className="mr-2 h-5 w-5" />
+                Clear Translation
               </Button>
               <input ref={fileInputRef} type="file" accept=".html" onChange={handleUpload} className="hidden" />
             </div>
