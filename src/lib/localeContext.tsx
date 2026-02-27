@@ -19,7 +19,16 @@ interface LocaleContextValue {
   hasSpanishTranslation: boolean;
 }
 
-const LocaleContext = createContext<LocaleContextValue | null>(null);
+const LocaleContext = createContext<LocaleContextValue>({
+  locale: 'en',
+  setLocale: () => {},
+  strings: defaultStrings,
+  blogStrings: defaultBlogStrings,
+  docsStrings: defaultDocsStrings,
+  tutorialsStrings: defaultTutorialsStrings,
+  uploadTranslation: async () => 0,
+  hasSpanishTranslation: false,
+});
 
 const STORAGE_KEYS: Record<string, string> = {
   locale: 'echocraft-locale',
@@ -88,7 +97,5 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useLocale() {
-  const ctx = useContext(LocaleContext);
-  if (!ctx) throw new Error('useLocale must be used within LocaleProvider');
-  return ctx;
+  return useContext(LocaleContext);
 }
