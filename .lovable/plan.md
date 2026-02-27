@@ -1,94 +1,46 @@
 
-# Add Multi-Language Support (EN + ES) with HTML Upload
 
-## Overview
-Add the ability to upload Spanish (es-ES) translated HTML files and switch between English and Spanish across the entire site. The downloaded HTML files serve as the translation template -- translators fill in the Spanish values, then upload them back to the site.
+# Fix Blog Localization HTML Export — Conflicting Tag Names
 
-## Architecture
+## Problem
 
-```text
-+------------------+       +-------------------+
-|  LocaleContext    |       |  localStorage     |
-|  - locale (en/es) |<----->|  - current locale |
-|  - strings        |       |  - es-ES strings  |
-|  - blogStrings    |       |  - es-ES blog     |
-|  - docsStrings    |       |  - es-ES docs     |
-|  - tutStrings     |       |  - es-ES tutorials|
-+------------------+       +-------------------+
-        |
-        v
-  All components consume
-  strings from context
-  instead of direct imports
-```
+The blog HTML export uses `<meta>`, `<body>`, and `<title>` as custom semantic tags for blog content. These are standard HTML elements with special parsing rules:
 
-## Implementation Steps
+- `<meta>` is a **void element** (self-closing) — its children get ejected from the tree
+- `<body>` conflicts with the page's actual `<body>` element
+- `<title>` is parsed as the document title, not as a content element
 
-### 1. Create Locale Context Provider (`src/lib/localeContext.tsx`)
-- React Context holding current locale (`en` | `es`) and all string objects (main, blog, docs, tutorials)
-- Default to English (the hardcoded originals)
-- Store uploaded Spanish translations and selected locale in `localStorage` for persistence
-- Provide a `setLocale()` function and an `uploadTranslation(file, type)` function
-- The upload function parses the HTML table (key-value rows) and reconstructs a nested object matching the original structure
+When a translated HTML file is uploaded and parsed with `DOMParser`, the DOM structure is corrupted. All the metadata text (author, date, category, etc.) ends up as loose text nodes, and `querySelectorAll('[data-key]')` either misses elements or grabs garbled content.
 
-### 2. Create HTML Parser Utility (`src/lib/parseTranslationHTML.ts`)
-- Parse an uploaded HTML file's table rows to extract `key` and `value` pairs
-- Reconstruct a nested object from dot-notation keys (e.g., `hero.headline` becomes `{ hero: { headline: "..." } }`)
-- Handle array keys like `pillars.items[0].title`
-- Merge with the English fallback so untranslated keys default to English
+## Solution
 
-### 3. Add Language Switcher to Header
-- Small dropdown or toggle button (EN | ES) in the header
-- Shows current locale with a globe icon
-- Only shows ES option when at least one Spanish translation has been uploaded
+Rename all conflicting custom tag names in the blog HTML export to avoid clashing with standard HTML elements. Also add a "Clear Translation" button so users can reset a bad import.
 
-### 4. Add Upload UI to Each Download Section
-- Next to each "Download HTML" button, add an "Upload Translation" button
-- File input accepts `.html` files
-- On upload, parse the HTML and store in the locale context
-- Show a toast confirmation with the number of strings imported
-- Four upload points: main strings, blog, docs, tutorials
+## Changes
 
-### 5. Update All Components to Use Context
-- Replace all direct imports of `strings`, `blogStrings`, `docsStrings`, `tutorialsStrings` with the context hook `useLocale()`
-- Affected files (~14 components/pages):
-  - Header, Hero, Pillars, Pricing, FeatureComparison, CTA, Footer, DownloadStrings (main strings)
-  - Blog page, BlogPost, BlogDownload (blog strings)
-  - DocsContent, DocsDownload (docs strings)
-  - TutorialsContent, TutorialsDownload (tutorials strings)
+### 1. `src/lib/blogStrings.ts` — Rename conflicting tags
 
-### 6. Wrap App with LocaleProvider
-- Add `<LocaleProvider>` wrapper in `App.tsx` around the router
+| Current tag | New tag |
+|---|---|
+| `<title>` | `<post-title>` |
+| `<meta>` | `<post-meta>` |
+| `<body>` (paragraph) | `<body-text>` |
 
-## Technical Details
+Update the `generateBlogHTML()` function to use these new tag names in both the HTML structure and the CSS styles.
 
-**HTML Parsing Logic:**
-The downloaded HTML has a table with rows like:
-```text
-<td class="key">hero.headline</td>
-<td class="value">Tu Estudio Completo...</td>
-```
-The parser will use DOMParser to extract these rows and rebuild the nested object structure.
+### 2. `src/lib/parseTranslationHTML.ts` — No changes needed
 
-**Deep Merge with Fallback:**
-Spanish translations are deep-merged with English defaults, so any missing keys gracefully fall back to English.
+The parser uses `querySelectorAll('[data-key]')` which is tag-agnostic, so renaming tags requires no parser changes.
 
-**localStorage Keys:**
-- `echocraft-locale`: current locale string
-- `echocraft-es-strings`: JSON of main strings
-- `echocraft-es-blog`: JSON of blog strings
-- `echocraft-es-docs`: JSON of docs strings
-- `echocraft-es-tutorials`: JSON of tutorials strings
+### 3. `src/components/BlogDownload.tsx` — Add "Clear Translation" button
 
-## Files to Create
-- `src/lib/localeContext.tsx` -- Context provider + hook
-- `src/lib/parseTranslationHTML.ts` -- HTML-to-object parser
+Add a button to clear the stored blog translation from localStorage, so users can reset after a bad import. This will use a new `clearTranslation` function from the locale context.
 
-## Files to Modify
-- `src/App.tsx` -- Wrap with LocaleProvider
-- `src/components/Header.tsx` -- Add language switcher
-- `src/components/DownloadStrings.tsx` -- Add upload button
-- `src/components/BlogDownload.tsx` -- Add upload button
-- `src/components/DocsDownload.tsx` -- Add upload button
-- `src/components/TutorialsDownload.tsx` -- Add upload button
-- All components importing strings directly (~10 files) -- Switch to useLocale() hook
+### 4. `src/lib/localeContext.tsx` — Add clearTranslation function
+
+Add a `clearTranslation(type: StringType)` method to the context that removes the stored translation from localStorage and resets the corresponding state.
+
+### 5. Other download components — Add clear buttons
+
+Add the same "Clear Translation" button to `DownloadStrings.tsx`, `DocsDownload.tsx`, and `TutorialsDownload.tsx` for consistency.
+
