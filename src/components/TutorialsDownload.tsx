@@ -46,7 +46,7 @@ export function TutorialsDownload() {
             <p className="text-muted-foreground mb-6">
               {download.modalDescription}
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <Button size="lg" onClick={handleDownload} className="glow-primary">
                 <Download className="mr-2 h-5 w-5" />
                 {download.buttonText}
@@ -56,7 +56,7 @@ export function TutorialsDownload() {
                 Upload Translation
               </Button>
               {hasTranslation('tutorials') && (
-                <Button size="lg" variant="destructive" onClick={() => { clearTranslation('tutorials'); toast({ title: "Translation cleared", description: "Tutorials translation has been reset to English." }); }}>
+                <Button size="lg" variant="ghost" className="text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => { clearTranslation('tutorials'); toast({ title: "Translation cleared", description: "Tutorials translation has been reset to English." }); }}>
                   <Trash2 className="mr-2 h-5 w-5" />
                   Clear Translation
                 </Button>
