@@ -42,22 +42,22 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link to="/docs" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Documentation
+                  {footer.sections.resources.documentation}
                 </Link>
               </li>
               <li>
                 <Link to="/tutorials" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Tutorials
+                  {footer.sections.resources.tutorials}
                 </Link>
               </li>
               <li>
                 <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Blog
+                  {footer.sections.resources.blog}
                 </Link>
               </li>
               <li>
                 <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  Community
+                  {footer.sections.resources.community}
                 </a>
               </li>
             </ul>

@@ -234,7 +234,11 @@ export const strings = {
       },
       resources: {
         title: "Resources",
-        links: []
+        links: [],
+        documentation: "Documentation",
+        tutorials: "Tutorials",
+        blog: "Blog",
+        community: "Community",
       },
       company: {
         title: "Company",
