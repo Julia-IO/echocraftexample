@@ -1,4 +1,4 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { 
   Music, 
   Mic2, 
@@ -22,6 +22,7 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function Pillars() {
+  const { strings } = useLocale();
   const { pillars } = strings;
 
   return (

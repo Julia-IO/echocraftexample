@@ -1,9 +1,10 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Check, User, Users } from "lucide-react";
 
 export function Pricing() {
+  const { strings } = useLocale();
   const { pricing } = strings;
 
   const renderPlanCard = (

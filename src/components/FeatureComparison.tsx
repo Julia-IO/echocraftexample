@@ -1,4 +1,4 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Check, X } from "lucide-react";
 import {
   Table,
@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/table";
 
 export function FeatureComparison() {
+  const { strings } = useLocale();
   const { features } = strings;
   const { comparison } = features;
 

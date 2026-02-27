@@ -200,18 +200,18 @@ export function generateDocsHTML(): string {
     <p>Source Language: English (en-US)</p>
   </div>
   
-  <page-title>${docsStrings.page.title}</page-title>
-  <page-subtitle>${docsStrings.page.subtitle}</page-subtitle>
+  <page-title data-key="page.title">${docsStrings.page.title}</page-title>
+  <page-subtitle data-key="page.subtitle">${docsStrings.page.subtitle}</page-subtitle>
   
-  ${docsStrings.sections.map(section => `
+  ${docsStrings.sections.map((section, sIdx) => `
   <div class="section">
-    <section-title data-id="${section.id}">${section.title}</section-title>
-    <section-description>${section.description}</section-description>
+    <section-title data-key="sections[${sIdx}].title" data-id="${section.id}">${section.title}</section-title>
+    <section-description data-key="sections[${sIdx}].description">${section.description}</section-description>
     
-    ${section.articles.map(article => `
+    ${section.articles.map((article, aIdx) => `
     <div class="article">
-      <article-title data-id="${article.id}">${article.title}</article-title>
-      <article-content>${article.content}</article-content>
+      <article-title data-key="sections[${sIdx}].articles[${aIdx}].title" data-id="${article.id}">${article.title}</article-title>
+      <article-content data-key="sections[${sIdx}].articles[${aIdx}].content">${article.content}</article-content>
     </div>
     `).join('')}
   </div>

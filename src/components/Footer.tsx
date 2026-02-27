@@ -1,7 +1,8 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Link } from "react-router-dom";
 
 export function Footer() {
+  const { strings } = useLocale();
   const { brand, footer } = strings;
 
   return (
