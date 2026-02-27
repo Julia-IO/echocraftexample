@@ -1,8 +1,9 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export function CTA() {
+  const { strings } = useLocale();
   const { cta } = strings;
 
   return (

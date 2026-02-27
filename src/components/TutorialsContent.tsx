@@ -1,4 +1,4 @@
-import { tutorialsStrings } from "@/lib/tutorialsStrings";
+import { useLocale } from "@/lib/localeContext";
 import { Play, Clock, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -10,6 +10,7 @@ const categoryColors: Record<string, string> = {
 };
 
 export function TutorialsContent() {
+  const { tutorialsStrings } = useLocale();
   const { page, tutorials } = tutorialsStrings;
 
   return (

@@ -2,10 +2,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BlogPost } from "@/components/BlogPost";
 import { BlogDownload } from "@/components/BlogDownload";
-import { blogStrings } from "@/lib/blogStrings";
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 
 const Blog = () => {
+  const { strings, blogStrings } = useLocale();
   const { page, posts } = blogStrings;
 
   return (

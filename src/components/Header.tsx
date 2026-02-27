@@ -1,11 +1,11 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { strings, locale, setLocale, hasSpanishTranslation } = useLocale();
   const { brand, navigation } = strings;
 
   return (
@@ -33,8 +33,26 @@ export function Header() {
             </a>
           </nav>
 
-          {/* Desktop CTA */}
+          {/* Desktop CTA + Language Switcher */}
           <div className="hidden md:flex items-center gap-4">
+            {hasSpanishTranslation && (
+              <div className="flex items-center gap-1 text-sm">
+                <Globe className="h-4 w-4 text-muted-foreground" />
+                <button
+                  onClick={() => setLocale('en')}
+                  className={`px-1.5 py-0.5 rounded transition-colors ${locale === 'en' ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  EN
+                </button>
+                <span className="text-muted-foreground">/</span>
+                <button
+                  onClick={() => setLocale('es')}
+                  className={`px-1.5 py-0.5 rounded transition-colors ${locale === 'es' ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  ES
+                </button>
+              </div>
+            )}
             <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
               {navigation.signIn}
             </Button>
@@ -66,6 +84,24 @@ export function Header() {
               <a href="/#download" className="text-muted-foreground hover:text-foreground transition-colors">
                 {navigation.download}
               </a>
+              {hasSpanishTranslation && (
+                <div className="flex items-center gap-2 text-sm">
+                  <Globe className="h-4 w-4 text-muted-foreground" />
+                  <button
+                    onClick={() => setLocale('en')}
+                    className={locale === 'en' ? 'text-foreground font-semibold' : 'text-muted-foreground'}
+                  >
+                    EN
+                  </button>
+                  <span className="text-muted-foreground">/</span>
+                  <button
+                    onClick={() => setLocale('es')}
+                    className={locale === 'es' ? 'text-foreground font-semibold' : 'text-muted-foreground'}
+                  >
+                    ES
+                  </button>
+                </div>
+              )}
               <div className="flex flex-col gap-2 pt-4 border-t border-border">
                 <Button variant="ghost" className="justify-start text-muted-foreground">
                   {navigation.signIn}

@@ -280,21 +280,21 @@ export function generateTutorialsHTML(): string {
     <p>Total Tutorials: ${tutorialsStrings.tutorials.length}</p>
   </div>
   
-  <page-title>${tutorialsStrings.page.title}</page-title>
-  <page-subtitle>${tutorialsStrings.page.subtitle}</page-subtitle>
+  <page-title data-key="page.title">${tutorialsStrings.page.title}</page-title>
+  <page-subtitle data-key="page.subtitle">${tutorialsStrings.page.subtitle}</page-subtitle>
   
-  ${tutorialsStrings.tutorials.map(tutorial => `
+  ${tutorialsStrings.tutorials.map((tutorial, tIdx) => `
   <div class="tutorial">
-    <tutorial-category data-id="${tutorial.id}">${tutorial.category}</tutorial-category>
-    <tutorial-duration>${tutorial.duration}</tutorial-duration>
-    <tutorial-title>${tutorial.title}</tutorial-title>
-    <tutorial-description>${tutorial.description}</tutorial-description>
+    <tutorial-category data-key="tutorials[${tIdx}].category" data-id="${tutorial.id}">${tutorial.category}</tutorial-category>
+    <tutorial-duration data-key="tutorials[${tIdx}].duration">${tutorial.duration}</tutorial-duration>
+    <tutorial-title data-key="tutorials[${tIdx}].title">${tutorial.title}</tutorial-title>
+    <tutorial-description data-key="tutorials[${tIdx}].description">${tutorial.description}</tutorial-description>
     
-    ${tutorial.steps.map(step => `
+    ${tutorial.steps.map((step, sIdx) => `
     <div class="step">
       <step-number>${step.step}</step-number>
-      <step-title>${step.title}</step-title>
-      <step-content>${step.content}</step-content>
+      <step-title data-key="tutorials[${tIdx}].steps[${sIdx}].title">${step.title}</step-title>
+      <step-content data-key="tutorials[${tIdx}].steps[${sIdx}].content">${step.content}</step-content>
     </div>
     `).join('')}
   </div>

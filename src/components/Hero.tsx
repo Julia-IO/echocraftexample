@@ -1,8 +1,9 @@
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Button } from "@/components/ui/button";
 import { Play, Sparkles } from "lucide-react";
 
 export function Hero() {
+  const { strings } = useLocale();
   const { brand, hero } = strings;
 
   return (

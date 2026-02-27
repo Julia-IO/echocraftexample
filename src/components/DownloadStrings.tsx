@@ -1,15 +1,20 @@
-import { strings, generateStringsHTML } from "@/lib/strings";
+import { generateStringsHTML } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 import { Button } from "@/components/ui/button";
-import { Download, FileText } from "lucide-react";
+import { Download, Upload, FileText } from "lucide-react";
+import { useRef } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export function DownloadStrings() {
+  const { strings, uploadTranslation } = useLocale();
   const { download } = strings;
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
 
   const handleDownload = () => {
     const htmlContent = generateStringsHTML();
     const blob = new Blob([htmlContent], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
-    
     const link = document.createElement('a');
     link.href = url;
     link.download = 'echocraft-strings-en.html';
@@ -17,6 +22,14 @@ export function DownloadStrings() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+  };
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const count = await uploadTranslation(file, 'strings');
+    toast({ title: "Translation uploaded", description: `Imported ${count} string groups.` });
+    e.target.value = '';
   };
 
   return (
@@ -33,10 +46,17 @@ export function DownloadStrings() {
             <p className="text-muted-foreground mb-6">
               {download.modalDescription}
             </p>
-            <Button size="lg" onClick={handleDownload} className="glow-primary">
-              <Download className="mr-2 h-5 w-5" />
-              {download.downloadButton}
-            </Button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button size="lg" onClick={handleDownload} className="glow-primary">
+                <Download className="mr-2 h-5 w-5" />
+                {download.downloadButton}
+              </Button>
+              <Button size="lg" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                <Upload className="mr-2 h-5 w-5" />
+                Upload Translation
+              </Button>
+              <input ref={fileInputRef} type="file" accept=".html" onChange={handleUpload} className="hidden" />
+            </div>
           </div>
         </div>
       </div>

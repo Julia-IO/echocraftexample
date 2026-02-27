@@ -1,4 +1,4 @@
-import { docsStrings } from "@/lib/docsStrings";
+import { useLocale } from "@/lib/localeContext";
 import { Book, FileText, Mic2, Music, Users, Sparkles, Headphones, Share2 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -13,6 +13,7 @@ const sectionIcons: Record<string, React.ReactNode> = {
 };
 
 export function DocsContent() {
+  const { docsStrings } = useLocale();
   const { page, sections } = docsStrings;
 
   return (

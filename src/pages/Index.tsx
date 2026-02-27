@@ -6,9 +6,10 @@ import { FeatureComparison } from "@/components/FeatureComparison";
 import { DownloadStrings } from "@/components/DownloadStrings";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
-import { strings } from "@/lib/strings";
+import { useLocale } from "@/lib/localeContext";
 
 const Index = () => {
+  const { strings } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       {/* SEO Meta */}
