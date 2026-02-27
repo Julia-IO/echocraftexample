@@ -17,6 +17,7 @@ interface LocaleContextValue {
   tutorialsStrings: typeof defaultTutorialsStrings;
   uploadTranslation: (file: File, type: StringType) => Promise<number>;
   clearTranslation: (type: StringType) => void;
+  hasTranslation: (type: StringType) => boolean;
   hasSpanishTranslation: boolean;
 }
 
@@ -29,6 +30,7 @@ const LocaleContext = createContext<LocaleContextValue>({
   tutorialsStrings: defaultTutorialsStrings,
   uploadTranslation: async () => 0,
   clearTranslation: () => {},
+  hasTranslation: () => false,
   hasSpanishTranslation: false,
 });
 
@@ -97,11 +99,20 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const hasSpanishTranslation = !!(esStrings || esBlog || esDocs || esTutorials);
 
+  const hasTranslation = useCallback((type: StringType): boolean => {
+    switch (type) {
+      case 'strings': return !!esStrings;
+      case 'blog': return !!esBlog;
+      case 'docs': return !!esDocs;
+      case 'tutorials': return !!esTutorials;
+    }
+  }, [esStrings, esBlog, esDocs, esTutorials]);
+
   return (
     <LocaleContext.Provider value={{
       locale, setLocale,
       strings, blogStrings, docsStrings, tutorialsStrings,
-      uploadTranslation, clearTranslation, hasSpanishTranslation,
+      uploadTranslation, clearTranslation, hasTranslation, hasSpanishTranslation,
     }}>
       {children}
     </LocaleContext.Provider>
