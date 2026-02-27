@@ -1,29 +1,33 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import { strings as defaultStrings } from './strings';
 import { blogStrings as defaultBlogStrings } from './blogStrings';
 import { docsStrings as defaultDocsStrings } from './docsStrings';
 import { tutorialsStrings as defaultTutorialsStrings } from './tutorialsStrings';
 import { parseTranslationHTML, deepMerge } from './parseTranslationHTML';
 
-type Locale = 'en' | 'es';
 type StringType = 'strings' | 'blog' | 'docs' | 'tutorials';
+const STRING_TYPES: StringType[] = ['strings', 'blog', 'docs', 'tutorials'];
+const STORAGE_PREFIX = 'echocraft-';
+const LOCALE_KEY = 'echocraft-locale';
 
 interface LocaleContextValue {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
+  locale: string;
+  setLocale: (locale: string) => void;
+  availableLocales: string[];
   strings: typeof defaultStrings;
   blogStrings: typeof defaultBlogStrings;
   docsStrings: typeof defaultDocsStrings;
   tutorialsStrings: typeof defaultTutorialsStrings;
-  uploadTranslation: (file: File, type: StringType) => Promise<number>;
-  clearTranslation: (type: StringType) => void;
-  hasTranslation: (type: StringType) => boolean;
-  hasSpanishTranslation: boolean;
+  uploadTranslation: (file: File, type: StringType, locale: string) => Promise<number>;
+  clearTranslation: (type: StringType, locale: string) => void;
+  hasTranslation: (type: StringType, locale: string) => boolean;
+  getLocalesForType: (type: StringType) => string[];
 }
 
 const LocaleContext = createContext<LocaleContextValue>({
   locale: 'en',
   setLocale: () => {},
+  availableLocales: [],
   strings: defaultStrings,
   blogStrings: defaultBlogStrings,
   docsStrings: defaultDocsStrings,
@@ -31,16 +35,12 @@ const LocaleContext = createContext<LocaleContextValue>({
   uploadTranslation: async () => 0,
   clearTranslation: () => {},
   hasTranslation: () => false,
-  hasSpanishTranslation: false,
+  getLocalesForType: () => [],
 });
 
-const STORAGE_KEYS: Record<string, string> = {
-  locale: 'echocraft-locale',
-  strings: 'echocraft-es-strings',
-  blog: 'echocraft-es-blog',
-  docs: 'echocraft-es-docs',
-  tutorials: 'echocraft-es-tutorials',
-};
+function storageKey(locale: string, type: StringType): string {
+  return `${STORAGE_PREFIX}${locale}-${type}`;
+}
 
 function loadStored(key: string) {
   try {
@@ -51,68 +51,87 @@ function loadStored(key: string) {
   }
 }
 
+function loadAllTranslations(): Record<string, Partial<Record<StringType, any>>> {
+  const translations: Record<string, Partial<Record<StringType, any>>> = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key?.startsWith(STORAGE_PREFIX)) continue;
+    for (const type of STRING_TYPES) {
+      if (key.endsWith(`-${type}`)) {
+        const locale = key.slice(STORAGE_PREFIX.length, key.length - type.length - 1);
+        if (locale && locale !== 'locale') {
+          if (!translations[locale]) translations[locale] = {};
+          translations[locale][type] = loadStored(key);
+        }
+        break;
+      }
+    }
+  }
+  return translations;
+}
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    return (localStorage.getItem(STORAGE_KEYS.locale) as Locale) || 'en';
+  const [locale, setLocaleState] = useState<string>(() => {
+    return localStorage.getItem(LOCALE_KEY) || 'en';
   });
 
-  const [esStrings, setEsStrings] = useState(() => loadStored(STORAGE_KEYS.strings));
-  const [esBlog, setEsBlog] = useState(() => loadStored(STORAGE_KEYS.blog));
-  const [esDocs, setEsDocs] = useState(() => loadStored(STORAGE_KEYS.docs));
-  const [esTutorials, setEsTutorials] = useState(() => loadStored(STORAGE_KEYS.tutorials));
+  const [translations, setTranslations] = useState<Record<string, Partial<Record<StringType, any>>>>(() => loadAllTranslations());
 
-  const setLocale = useCallback((newLocale: Locale) => {
+  const setLocale = useCallback((newLocale: string) => {
     setLocaleState(newLocale);
-    localStorage.setItem(STORAGE_KEYS.locale, newLocale);
+    localStorage.setItem(LOCALE_KEY, newLocale);
   }, []);
 
-  const uploadTranslation = useCallback(async (file: File, type: StringType): Promise<number> => {
+  const uploadTranslation = useCallback(async (file: File, type: StringType, targetLocale: string): Promise<number> => {
     const html = await file.text();
     const parsed = parseTranslationHTML(html);
     const count = Object.keys(parsed).length;
-    localStorage.setItem(STORAGE_KEYS[type], JSON.stringify(parsed));
-
-    switch (type) {
-      case 'strings': setEsStrings(parsed); break;
-      case 'blog': setEsBlog(parsed); break;
-      case 'docs': setEsDocs(parsed); break;
-      case 'tutorials': setEsTutorials(parsed); break;
-    }
-
+    localStorage.setItem(storageKey(targetLocale, type), JSON.stringify(parsed));
+    setTranslations(prev => ({
+      ...prev,
+      [targetLocale]: { ...prev[targetLocale], [type]: parsed },
+    }));
     return count;
   }, []);
 
-  const clearTranslation = useCallback((type: StringType) => {
-    localStorage.removeItem(STORAGE_KEYS[type]);
-    switch (type) {
-      case 'strings': setEsStrings(null); break;
-      case 'blog': setEsBlog(null); break;
-      case 'docs': setEsDocs(null); break;
-      case 'tutorials': setEsTutorials(null); break;
-    }
+  const clearTranslation = useCallback((type: StringType, targetLocale: string) => {
+    localStorage.removeItem(storageKey(targetLocale, type));
+    setTranslations(prev => {
+      const updated = { ...prev };
+      if (updated[targetLocale]) {
+        const localeData = { ...updated[targetLocale] };
+        delete localeData[type];
+        if (Object.keys(localeData).length === 0) {
+          delete updated[targetLocale];
+        } else {
+          updated[targetLocale] = localeData;
+        }
+      }
+      return updated;
+    });
   }, []);
 
-  const strings = locale === 'es' && esStrings ? deepMerge(defaultStrings, esStrings) : defaultStrings;
-  const blogStrings = locale === 'es' && esBlog ? deepMerge(defaultBlogStrings, esBlog) : defaultBlogStrings;
-  const docsStrings = locale === 'es' && esDocs ? deepMerge(defaultDocsStrings, esDocs) : defaultDocsStrings;
-  const tutorialsStrings = locale === 'es' && esTutorials ? deepMerge(defaultTutorialsStrings, esTutorials) : defaultTutorialsStrings;
+  const hasTranslation = useCallback((type: StringType, targetLocale: string): boolean => {
+    return !!translations[targetLocale]?.[type];
+  }, [translations]);
 
-  const hasSpanishTranslation = !!(esStrings || esBlog || esDocs || esTutorials);
+  const getLocalesForType = useCallback((type: StringType): string[] => {
+    return Object.keys(translations).filter(loc => !!translations[loc][type]);
+  }, [translations]);
 
-  const hasTranslation = useCallback((type: StringType): boolean => {
-    switch (type) {
-      case 'strings': return !!esStrings;
-      case 'blog': return !!esBlog;
-      case 'docs': return !!esDocs;
-      case 'tutorials': return !!esTutorials;
-    }
-  }, [esStrings, esBlog, esDocs, esTutorials]);
+  const availableLocales = useMemo(() => Object.keys(translations).sort(), [translations]);
+
+  const currentTranslations = locale !== 'en' ? translations[locale] : undefined;
+  const strings = currentTranslations?.strings ? deepMerge(defaultStrings, currentTranslations.strings) : defaultStrings;
+  const blogStrings = currentTranslations?.blog ? deepMerge(defaultBlogStrings, currentTranslations.blog) : defaultBlogStrings;
+  const docsStrings = currentTranslations?.docs ? deepMerge(defaultDocsStrings, currentTranslations.docs) : defaultDocsStrings;
+  const tutorialsStrings = currentTranslations?.tutorials ? deepMerge(defaultTutorialsStrings, currentTranslations.tutorials) : defaultTutorialsStrings;
 
   return (
     <LocaleContext.Provider value={{
-      locale, setLocale,
+      locale, setLocale, availableLocales,
       strings, blogStrings, docsStrings, tutorialsStrings,
-      uploadTranslation, clearTranslation, hasTranslation, hasSpanishTranslation,
+      uploadTranslation, clearTranslation, hasTranslation, getLocalesForType,
     }}>
       {children}
     </LocaleContext.Provider>
