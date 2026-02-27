@@ -46,7 +46,7 @@ export function DownloadStrings() {
             <p className="text-muted-foreground mb-6">
               {download.modalDescription}
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <Button size="lg" onClick={handleDownload} className="glow-primary">
                 <Download className="mr-2 h-5 w-5" />
                 {download.downloadButton}
@@ -56,7 +56,7 @@ export function DownloadStrings() {
                 Upload Translation
               </Button>
               {hasTranslation('strings') && (
-                <Button size="lg" variant="destructive" onClick={() => { clearTranslation('strings'); toast({ title: "Translation cleared", description: "Main strings translation has been reset to English." }); }}>
+                <Button size="lg" variant="ghost" className="text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => { clearTranslation('strings'); toast({ title: "Translation cleared", description: "Main strings translation has been reset to English." }); }}>
                   <Trash2 className="mr-2 h-5 w-5" />
                   Clear Translation
                 </Button>
