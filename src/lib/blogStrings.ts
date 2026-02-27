@@ -137,22 +137,22 @@ export function generateBlogHTML(): string {
           break;
         case 'paragraph':
           sectionsHTML += `
-        <body data-key="posts[${index}].sections[${sIdx}].content">${escapeHTML(section.content)}</body>`;
+        <body-text data-key="posts[${index}].sections[${sIdx}].content">${escapeHTML(section.content)}</body-text>`;
           break;
       }
     });
     
     postsHTML += `
     <article id="${post.id}">
-      <title data-key="posts[${index}].title">${escapeHTML(post.title)}</title>
+      <post-title data-key="posts[${index}].title">${escapeHTML(post.title)}</post-title>
       <excerpt data-key="posts[${index}].excerpt">${escapeHTML(post.excerpt)}</excerpt>
-      <meta>
+      <post-meta>
         <author data-key="posts[${index}].author">${escapeHTML(post.author)}</author>
         <date data-key="posts[${index}].date">${escapeHTML(post.date)}</date>
         <read-time data-key="posts[${index}].readTime">${escapeHTML(post.readTime)}</read-time>
         <category data-key="posts[${index}].category">${escapeHTML(post.category)}</category>
         <hero-alt data-key="posts[${index}].heroAlt">${escapeHTML(post.heroAlt)}</hero-alt>
-      </meta>
+      </post-meta>
       <content>${sectionsHTML}
       </content>
       <cta>
@@ -174,15 +174,15 @@ export function generateBlogHTML(): string {
     .header-info { background: #1e293b; padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem; }
     .count { color: #22d3ee; font-weight: bold; }
     article { background: #1e293b; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem; border-left: 4px solid #22d3ee; }
-    title, heading, body, intro, excerpt, author, date, read-time, category, hero-alt, cta-text, cta-button { display: block; margin: 0.75rem 0; padding: 0.5rem; background: #0f172a; border-radius: 0.25rem; }
-    title { font-size: 1.25rem; font-weight: bold; color: #f1f5f9; background: #334155; }
+    post-title, heading, body-text, intro, excerpt, author, date, read-time, category, hero-alt, cta-text, cta-button { display: block; margin: 0.75rem 0; padding: 0.5rem; background: #0f172a; border-radius: 0.25rem; }
+    post-title { font-size: 1.25rem; font-weight: bold; color: #f1f5f9; background: #334155; }
     heading { color: #22d3ee; font-weight: 600; }
     heading[level="2"] { font-size: 1.1rem; border-left: 3px solid #22d3ee; padding-left: 0.75rem; }
-    body, intro { color: #cbd5e1; line-height: 1.6; }
+    body-text, intro { color: #cbd5e1; line-height: 1.6; }
     intro { font-style: italic; border-left: 3px solid #94a3b8; }
     excerpt { color: #94a3b8; font-style: italic; }
-    meta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0; }
-    meta > * { background: #334155; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; }
+    post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0; }
+    post-meta > * { background: #334155; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; }
     cta { background: #334155; margin-top: 1rem; }
     cta-text { font-weight: 500; }
     cta-button { color: #22d3ee; font-weight: bold; }
@@ -195,11 +195,11 @@ export function generateBlogHTML(): string {
     <p>Total posts: <span class="count">${posts.length}</span></p>
     <p>Generated: ${new Date().toISOString()}</p>
     <p>Source Language: English (en-US)</p>
-    <p>Format: Semantic tags (title, heading, body, intro, excerpt, meta, cta)</p>
+    <p>Format: Semantic tags (post-title, heading, body-text, intro, excerpt, post-meta, cta)</p>
   </div>
   
   <page-header>
-    <title data-key="page.title">${escapeHTML(page.title)}</title>
+    <post-title data-key="page.title">${escapeHTML(page.title)}</post-title>
     <subtitle data-key="page.subtitle">${escapeHTML(page.subtitle)}</subtitle>
   </page-header>
   ${postsHTML}

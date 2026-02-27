@@ -16,6 +16,7 @@ interface LocaleContextValue {
   docsStrings: typeof defaultDocsStrings;
   tutorialsStrings: typeof defaultTutorialsStrings;
   uploadTranslation: (file: File, type: StringType) => Promise<number>;
+  clearTranslation: (type: StringType) => void;
   hasSpanishTranslation: boolean;
 }
 
@@ -27,6 +28,7 @@ const LocaleContext = createContext<LocaleContextValue>({
   docsStrings: defaultDocsStrings,
   tutorialsStrings: defaultTutorialsStrings,
   uploadTranslation: async () => 0,
+  clearTranslation: () => {},
   hasSpanishTranslation: false,
 });
 
@@ -78,6 +80,16 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     return count;
   }, []);
 
+  const clearTranslation = useCallback((type: StringType) => {
+    localStorage.removeItem(STORAGE_KEYS[type]);
+    switch (type) {
+      case 'strings': setEsStrings(null); break;
+      case 'blog': setEsBlog(null); break;
+      case 'docs': setEsDocs(null); break;
+      case 'tutorials': setEsTutorials(null); break;
+    }
+  }, []);
+
   const strings = locale === 'es' && esStrings ? deepMerge(defaultStrings, esStrings) : defaultStrings;
   const blogStrings = locale === 'es' && esBlog ? deepMerge(defaultBlogStrings, esBlog) : defaultBlogStrings;
   const docsStrings = locale === 'es' && esDocs ? deepMerge(defaultDocsStrings, esDocs) : defaultDocsStrings;
@@ -89,7 +101,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     <LocaleContext.Provider value={{
       locale, setLocale,
       strings, blogStrings, docsStrings, tutorialsStrings,
-      uploadTranslation, hasSpanishTranslation,
+      uploadTranslation, clearTranslation, hasSpanishTranslation,
     }}>
       {children}
     </LocaleContext.Provider>
