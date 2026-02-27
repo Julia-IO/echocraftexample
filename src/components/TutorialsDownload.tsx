@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 export function TutorialsDownload() {
-  const { tutorialsStrings, uploadTranslation, clearTranslation } = useLocale();
+  const { tutorialsStrings, uploadTranslation, clearTranslation, hasTranslation } = useLocale();
   const { download } = tutorialsStrings;
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
@@ -55,10 +55,12 @@ export function TutorialsDownload() {
                 <Upload className="mr-2 h-5 w-5" />
                 Upload Translation
               </Button>
-              <Button size="lg" variant="destructive" onClick={() => { clearTranslation('tutorials'); toast({ title: "Translation cleared", description: "Tutorials translation has been reset to English." }); }}>
-                <Trash2 className="mr-2 h-5 w-5" />
-                Clear Translation
-              </Button>
+              {hasTranslation('tutorials') && (
+                <Button size="lg" variant="destructive" onClick={() => { clearTranslation('tutorials'); toast({ title: "Translation cleared", description: "Tutorials translation has been reset to English." }); }}>
+                  <Trash2 className="mr-2 h-5 w-5" />
+                  Clear Translation
+                </Button>
+              )}
               <input ref={fileInputRef} type="file" accept=".html" onChange={handleUpload} className="hidden" />
             </div>
           </div>
