@@ -20,7 +20,7 @@ export function BlogDownload() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'echocraft-blog-strings-en.html';
+    link.download = 'blog.html';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

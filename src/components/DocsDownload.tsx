@@ -20,7 +20,7 @@ export function DocsDownload() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'echocraft-docs-strings-en.html';
+    link.download = 'docs.html';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
