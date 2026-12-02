@@ -1,73 +1,297 @@
-# Welcome to your Lovable project
+# EchoCraft Localization Hub
 
-## Project info
+I am going to create a fake website for a fake brand called ECHOCRAF.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+I will use it for a course about localization with AI.
 
-## How can I edit this code?
+I want to show an English version, but have all the strings ready to download in html format as we will use it to localize it to other markets.
 
-There are several ways of editing your application.
+We will build an ontology, so use this info
 
-**Use Lovable**
+# **ECHOCRAF**
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Tagline:
 
-Changes made via Lovable will be committed automatically to this repo.
+Where ideas become sound.
 
-**Use your preferred IDE**
+Positioning:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+ECHOCRAFT is a cloud-based music creation and collaboration platform that blends AI-assisted composition, virtual instruments, recording, mixing, and real-time collaboration into one ecosystem.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Think: digital studio + AI co-composer + band workspace.
 
-Follow these steps:
+# **🎼 Product Pillars (Top Ontology Domains)**
+
+- Creation
+- Recording
+- Instruments
+- Mixing & Mastering
+- Collaboration
+- Learning
+- Distribution
+- AI Composition
+
+# **🧩 Core Feature Catalog (Master List)**
+
+**Creation**
+
+- MIDI Editor
+- Piano Roll
+- Pattern Sequencer
+- Arrangement Timeline
+
+**Recording**
+
+- Multitrack Recording
+- Audio Comping
+- Punch-In Recording
+
+**Instruments**
+
+- Virtual Synths
+- Drum Machines
+- Sample Library
+- Instrument Presets
+
+**Mixing & Mastering**
+
+- EQ & Compression
+- Effects Rack
+- Mastering Chain
+- Loudness Analyzer
+
+**Collaboration**
+
+- Real-Time Jam Sessions
+- Shared Projects
+- Version History
+- Comments & Markers
+
+**Learning**
+
+- Interactive Lessons
+- Chord Explorer
+- Scale Assistant
+
+**Distribution**
+
+- Export WAV/MP3/FLAC
+- One-Click Distribution to Platforms
+- Track Metadata Editor
+
+**AI Composition**
+
+- Melody Generator
+- Chord Progression Generator
+- Drum Pattern Generator
+- Style Transfer
+
+# **📦 Plan Architecture**
+
+Two audience tiers:
+
+- Creator (individual musicians)
+- Studio (bands / teams)
+
+Three plan tiers:
+
+- Starter
+- Pro
+- Max
+
+# **🎹 ECHOCRAFT CREATOR**
+
+For solo musicians and producers.
+
+**1) Creator Starter**
+
+Make your first tracks
+
+Included:
+
+- MIDI Editor
+- Pattern Sequencer
+- 10 Virtual Instruments
+- Multitrack Recording (8 tracks)
+- Export MP3
+
+Limits:
+
+- 1 user
+- 3 projects
+
+**2) Creator Pro**
+
+Full songwriting workflow
+
+Everything in Starter, plus:
+
+- Piano Roll
+- Arrangement Timeline
+- 40 Virtual Instruments
+- Sample Library (20 GB)
+- Multitrack Recording (32 tracks)
+- Effects Rack
+- Melody Generator
+
+Limits:
+
+- 1 user
+- 50 projects
+
+**3) Creator Max**
+
+No creative limits
+
+Everything in Pro, plus:
+
+- Unlimited Instruments
+- Sample Library (200 GB)
+- Mastering Chain
+- Style Transfer
+- Chord Progression Generator
+- Export WAV/FLAC
+
+Limits:
+
+- 1 user
+- Unlimited projects
+
+# **🎤 ECHOCRAFT STUDIO**
+
+For bands, producers, and teams.
+
+**1) Studio Starter**
+
+Create together
+
+Included:
+
+- All Creator Starter features
+- Shared Projects
+- Comments & Markers
+- Version History
+
+Limits:
+
+- Up to 5 users
+- 10 shared projects
+
+**2) Studio Pro**
+
+Collaborative production
+
+Everything in Studio Starter, plus:
+
+- All Creator Pro features
+- Real-Time Jam Sessions
+- Multitrack Recording (64 tracks)
+- Sample Library (100 GB)
+
+Limits:
+
+- Up to 10 users
+- 100 shared projects
+
+**3) Studio Max**
+
+Professional environment
+
+Everything in Studio Pro, plus:
+
+- All Creator Max features
+- Unlimited Jam Sessions
+- Loudness Analyzer
+- One-Click Distribution
+- Track Metadata Editor
+
+Limits:
+
+- Up to 25 users
+- Unlimited shared projects
+
+# **🧠 Website Comparison Snapshot**
+
+| **Feature** | **Cr Starter** | **Cr Pro** | **Cr Max** | **St Starter** | **St Pro** | **St Max** |
+| --- | --- | --- | --- | --- | --- | --- |
+| MIDI Editor | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Melody Generator | – | ✔ | ✔ | – | ✔ | ✔ |
+| Mastering Chain | – | – | ✔ | – | – | ✔ |
+| Real-Time Jam | – | – | – | – | ✔ | ✔ |
+| One-Click Distribution | – | – | – | – | – | ✔ |
+
+# **➕ Add-Ons**
+
+- Extra Sample Storage (+500 GB)
+- Vintage Instrument Pack
+- Cinematic Sound Pack
+- Additional User Seats
+
+# **🌍 Market / License Variations (Examples)**
+
+- Distribution feature unavailable in some countries
+- Certain sound packs licensed only in specific regions
+- AI Style Transfer disabled in selected markets
+
+Perfect for modeling availability constraints.
+
+# **🧱 Ontology-Friendly Skeleton**
+
+brand:
+
+name: Echocraft
+
+audience_tiers:
+
+- creator
+
+- studio
+
+plan_tiers:
+
+- starter
+
+- pro
+
+- max
+
+domains:
+
+- creation
+
+- recording
+
+- instruments
+
+- mixing_mastering
+
+- collaboration
+
+- learning
+
+- distribution
+
+- ai_composition
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://echocraftexample.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/e85b29cf-e838-45ef-9ae5-e09a63ed3d6d).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
