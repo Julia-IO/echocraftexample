@@ -51,8 +51,27 @@ function loadStored(key: string) {
   }
 }
 
+// Locale files committed to the repo (public/locales/<locale>/<namespace>.html) are bundled at build time
+const bundledFiles = import.meta.glob('/public/locales/*/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const NAMESPACE_TO_TYPE: Record<string, StringType> = { common: 'strings', blog: 'blog', docs: 'docs', tutorials: 'tutorials' };
+
+function loadBundledTranslations(): Record<string, Partial<Record<StringType, any>>> {
+  const out: Record<string, Partial<Record<StringType, any>>> = {};
+  for (const [path, html] of Object.entries(bundledFiles)) {
+    const m = path.match(/\/locales\/([^/]+)\/([^/]+)\.html$/);
+    if (!m || m[1] === 'en') continue;
+    const type = NAMESPACE_TO_TYPE[m[2]];
+    if (!type) continue;
+    try {
+      (out[m[1]] ??= {})[type] = parseTranslationHTML(html);
+    } catch { /* skip unparsable file */ }
+  }
+  return out;
+}
+
 function loadAllTranslations(): Record<string, Partial<Record<StringType, any>>> {
-  const translations: Record<string, Partial<Record<StringType, any>>> = {};
+  // Bundled repo files first; browser uploads override them per namespace
+  const translations: Record<string, Partial<Record<StringType, any>>> = loadBundledTranslations();
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
     if (!key?.startsWith(STORAGE_PREFIX)) continue;
