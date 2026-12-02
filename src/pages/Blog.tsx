@@ -1,7 +1,6 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BlogPost } from "@/components/BlogPost";
-import { BlogDownload } from "@/components/BlogDownload";
 import { useLocale } from "@/lib/localeContext";
 
 const Blog = () => {
@@ -35,8 +34,6 @@ const Blog = () => {
           </div>
         </section>
 
-        {/* Download Section */}
-        <BlogDownload />
       </main>
       <Footer />
     </div>

@@ -3,7 +3,6 @@ import { Hero } from "@/components/Hero";
 import { Pillars } from "@/components/Pillars";
 import { Pricing } from "@/components/Pricing";
 import { FeatureComparison } from "@/components/FeatureComparison";
-import { DownloadStrings } from "@/components/DownloadStrings";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { useLocale } from "@/lib/localeContext";
@@ -21,7 +20,6 @@ const Index = () => {
         <Pillars />
         <Pricing />
         <FeatureComparison />
-        <DownloadStrings />
         <CTA />
       </main>
       <Footer />
