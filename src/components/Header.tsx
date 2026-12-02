@@ -16,7 +16,7 @@ export function Header() {
 
   const allLocales = ['en', ...availableLocales.filter(l => l !== 'en')];
   const showSwitcher = availableLocales.length > 0;
-  const useDropdown = allLocales.length > 3;
+  const useDropdown = true; // always a dropdown so any number of repo locales fits
 
   const LocaleSwitcherInline = () => (
     <div className="flex items-center gap-1 text-sm">
