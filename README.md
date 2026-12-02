@@ -1,5 +1,7 @@
 # EchoCraft Localization Hub
 
+> **About this project:** ECHOCRAFT is a fictional music production app company. It is not a real product. We use this website to run experiments on Zero Touch AI localization pipelines using [Black Ice](https://black-ice.ai).
+
 I am going to create a fake website for a fake brand called ECHOCRAF.
 
 I will use it for a course about localization with AI.
