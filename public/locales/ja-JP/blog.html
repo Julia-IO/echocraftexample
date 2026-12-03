@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echocraft Blog - Localization Export</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #22d3ee; border-bottom: 2px solid #22d3ee; padding-bottom: 0.5rem; }
+    .header-info { background: #1e293b; padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+    .count { color: #22d3ee; font-weight: bold; }
+    article { background: #1e293b; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem; border-left: 4px solid #22d3ee; }
+    post-title, heading, body-text, intro, excerpt, author, date, read-time, category, hero-alt, cta-text, cta-button { display: block; margin: 0.75rem 0; padding: 0.5rem; background: #0f172a; border-radius: 0.25rem; }
+    post-title { font-size: 1.25rem; font-weight: bold; color: #f1f5f9; background: #334155; }
+    heading { color: #22d3ee; font-weight: 600; }
+    heading[level="2"] { font-size: 1.1rem; border-left: 3px solid #22d3ee; padding-left: 0.75rem; }
+    body-text, intro { color: #cbd5e1; line-height: 1.6; }
+    intro { font-style: italic; border-left: 3px solid #94a3b8; }
+    excerpt { color: #94a3b8; font-style: italic; }
+    post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0; }
+    post-meta > * { background: #334155; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; }
+    cta { background: #334155; margin-top: 1rem; }
+    cta-text { font-weight: 500; }
+    cta-button { color: #22d3ee; font-weight: bold; }
+    [data-key]::before { content: attr(data-key); display: block; font-size: 0.7rem; color: #64748b; font-family: monospace; margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Echocraft Blog - Localization Strings</h1>
+  <div class="header-info">
+    <p>Total posts: <span class="count">1</span></p>
+    <p>Source Language: English (en-US) · Target Language: ja-JP</p>
+    <p>Format: Semantic tags (post-title, heading, body-text, intro, excerpt, post-meta, cta)</p>
+  </div>
+  
+  <page-header>
+    <post-title data-key="page.title">ブログ</post-title>
+    <subtitle data-key="page.subtitle">Echocraftチームからのインサイト、チュートリアル、最新情報</subtitle>
+  </page-header>
+  
+    <article id="unleash-creativity-echocraft">
+      <post-title data-key="posts[0].title">創造力を解き放とう：Echocraftの強力な機能完全ガイド</post-title>
+      <excerpt data-key="posts[0].excerpt">AIアシスト作曲からプロ品質のマスタリングまで、Echocraftのオールインワン音楽制作プラットフォームがあなたの制作フローをどう変えるのかをご紹介します。</excerpt>
+      <post-meta>
+        <author data-key="posts[0].author">Echocraftチーム</author>
+        <date data-key="posts[0].date">2025年2月5日</date>
+        <read-time data-key="posts[0].readTime">8分で読めます</read-time>
+        <category data-key="posts[0].category">機能</category>
+        <hero-alt data-key="posts[0].heroAlt">Echocraft Studioのインターフェース</hero-alt>
+      </post-meta>
+      <content>
+        <intro data-key="posts[0].sections[0].content">初めてのビートを刻むときも、100曲目のトラックを制作するときも、Echocraftは必要なものすべてを1つのシームレスなクラウドプラットフォームにまとめています。このガイドでは、Echocraftを現代のミュージシャンにとって最高のクリエイティブパートナーにしている機能をご紹介します。</intro>
+        <heading level="2" data-key="posts[0].sections[1].content">アイデアの流れに寄り添う作曲ツール</heading>
+        <body-text data-key="posts[0].sections[2].content">Echocraftの中心にあるのは、音楽のアイデアが浮かんだ瞬間にそれを形にできるよう設計された強力な作曲ツール群です。MIDIエディターとピアノロールはメロディやハーモニーを作るための直感的なインターフェースを備え、パターンシーケンサーを使えば複雑なリズムの土台も簡単に組み立てられます。</body-text>
+        <body-text data-key="posts[0].sections[3].content">アレンジメントタイムラインはすべてをまとめ、プロジェクト全体を俯瞰できるようにします。曲の構成に納得がいくまで、セクションをドラッグ＆ドロップして並べ替えましょう。</body-text>
+        <heading level="2" data-key="posts[0].sections[4].content">レコーディング：すべての演奏を捉える</heading>
+        <body-text data-key="posts[0].sections[5].content">Echocraftのマルチトラックレコーディングエンジンは、Studio ProプランとMaxプランで最大64トラックに対応しているため、何層にも重ねた制作にも余裕があります。オーディオコンピングならベストテイクを簡単につなぎ合わせられ、パンチインレコーディングならセクション全体を録り直さずに小さなミスを修正できます。</body-text>
+        <heading level="2" data-key="posts[0].sections[6].content">インストゥルメント：あらゆるサウンドを指先に</heading>
+        <body-text data-key="posts[0].sections[7].content">豊かなバーチャルシンセからパンチの効いたドラムマシンまで、Echocraftのインストゥルメントライブラリはあらゆるジャンルとスタイルをカバーしています。サンプルライブラリにはプロが録音した最大200 GBのサウンドが収録されており、インストゥルメントプリセットを使えば理想の音色をすぐに作り出せます。</body-text>
+        <heading level="2" data-key="posts[0].sections[8].content">ミキシング＆マスタリング：サウンドを磨き上げる</heading>
+        <body-text data-key="posts[0].sections[9].content">EQ＆コンプレッションツールでミックスを精密に整え、リバーブ、ディレイ、モジュレーションなどを備えたエフェクトラックで個性を加えましょう。仕上げの段階では、マスタリングチェーンとラウドネスアナライザーがトラックをプロのストリーミング基準に合わせます。</body-text>
+        <heading level="2" data-key="posts[0].sections[10].content">コラボレーション：どこにいても一緒に制作</heading>
+        <body-text data-key="posts[0].sections[11].content">音楽はみんなで作るともっと楽しくなります。Echocraftのリアルタイムジャムセッションなら、世界中のバンド仲間とまるで同じ部屋にいるかのように演奏・制作できます。共有プロジェクト、バージョン履歴、コメント＆マーカーが、メンバー全員の足並みをそろえ、アイデアを絶えず生み出します。</body-text>
+        <heading level="2" data-key="posts[0].sections[12].content">AI作曲：あなたのクリエイティブな副操縦士</heading>
+        <body-text data-key="posts[0].sections[13].content">アイデアに行き詰まっていませんか？AIを活用したツールが新しいひらめきを与えてくれます。メロディジェネレーターはプロジェクトのキーやムードに合ったメロディフレーズを提案します。コード進行ジェネレーターはハーモニーの土台を作り、ドラムパターンジェネレーターはあらゆるジャンルのグルーヴを生み出します。スタイルトランスファーを使えば、トラックをまったく新しいサウンドの方向性で再構築することもできます。</body-text>
+        <heading level="2" data-key="posts[0].sections[14].content">配信：あなたの音楽を世界へ</heading>
+        <body-text data-key="posts[0].sections[15].content">傑作が完成したら、WAV、MP3、FLAC形式で書き出しましょう。Studio Maxユーザーはワンクリック配信で主要なストリーミングプラットフォームに直接公開でき、トラックメタデータエディターでクレジットや詳細情報を常に正確に保てます。</body-text>
+        <heading level="2" data-key="posts[0].sections[16].content">今日から制作を始めよう</heading>
+        <body-text data-key="posts[0].sections[17].content">Echocraftは、最初の試作からプロとしてのリリースまで、あなたとともに成長するよう設計されています。ワークフローに合ったプランを選んで、Echocraftを創作の拠点とする何千人ものミュージシャンの仲間入りをしましょう。</body-text>
+      </content>
+      <cta>
+        <cta-text data-key="posts[0].cta.text">音楽制作を変える準備はできましたか？</cta-text>
+        <cta-button data-key="posts[0].cta.button">無料トライアルを始める</cta-button>
+      </cta>
+    </article>
+</body>
+</html>
