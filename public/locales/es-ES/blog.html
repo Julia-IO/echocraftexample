@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echocraft Blog - Localization Export</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #22d3ee; border-bottom: 2px solid #22d3ee; padding-bottom: 0.5rem; }
+    .header-info { background: #1e293b; padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem; }
+    .count { color: #22d3ee; font-weight: bold; }
+    article { background: #1e293b; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem; border-left: 4px solid #22d3ee; }
+    post-title, heading, body-text, intro, excerpt, author, date, read-time, category, hero-alt, cta-text, cta-button { display: block; margin: 0.75rem 0; padding: 0.5rem; background: #0f172a; border-radius: 0.25rem; }
+    post-title { font-size: 1.25rem; font-weight: bold; color: #f1f5f9; background: #334155; }
+    heading { color: #22d3ee; font-weight: 600; }
+    heading[level="2"] { font-size: 1.1rem; border-left: 3px solid #22d3ee; padding-left: 0.75rem; }
+    body-text, intro { color: #cbd5e1; line-height: 1.6; }
+    intro { font-style: italic; border-left: 3px solid #94a3b8; }
+    excerpt { color: #94a3b8; font-style: italic; }
+    post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0; }
+    post-meta > * { background: #334155; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.875rem; }
+    cta { background: #334155; margin-top: 1rem; }
+    cta-text { font-weight: 500; }
+    cta-button { color: #22d3ee; font-weight: bold; }
+    [data-key]::before { content: attr(data-key); display: block; font-size: 0.7rem; color: #64748b; font-family: monospace; margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Echocraft Blog - Localization Strings</h1>
+  <div class="header-info">
+    <p>Total posts: <span class="count">1</span></p>
+    <p>Source Language: English (en-US)</p>
+    <p>Format: Semantic tags (post-title, heading, body-text, intro, excerpt, post-meta, cta)</p>
+  </div>
+  
+  <page-header>
+    <post-title data-key="page.title">Blog</post-title>
+    <subtitle data-key="page.subtitle">Ideas, tutoriales y novedades del equipo de Echocraft</subtitle>
+  </page-header>
+  
+    <article id="unleash-creativity-echocraft">
+      <post-title data-key="posts[0].title">Saca todo tu potencial creativo: guía completa de las funciones de Echocraft</post-title>
+      <excerpt data-key="posts[0].excerpt">Descubre cómo la plataforma de producción musical todo en uno de Echocraft puede cambiar tu forma de crear, desde la composición asistida por IA hasta la masterización profesional.</excerpt>
+      <post-meta>
+        <author data-key="posts[0].author">Equipo de Echocraft</author>
+        <date data-key="posts[0].date">5 de febrero de 2025</date>
+        <read-time data-key="posts[0].readTime">8 min de lectura</read-time>
+        <category data-key="posts[0].category">Funciones</category>
+        <hero-alt data-key="posts[0].heroAlt">Interfaz de estudio de Echocraft</hero-alt>
+      </post-meta>
+      <content>
+        <intro data-key="posts[0].sections[0].content">Tanto si estás grabando tu primer beat como si produces tu tema número cien, Echocraft reúne todo lo que necesitas en una sola plataforma en la nube. En esta guía te enseñamos las funciones que hacen de Echocraft una gran aliada creativa para quienes hacen música hoy.</intro>
+        <heading level="2" data-key="posts[0].sections[1].content">Herramientas de creación que siguen el ritmo de tus ideas</heading>
+        <body-text data-key="posts[0].sections[2].content">En el centro de Echocraft hay un conjunto de herramientas de creación pensado para capturar tus ideas musicales tan rápido como llegan. El editor MIDI y el piano roll ofrecen interfaces intuitivas para componer melodías y armonías, y el secuenciador de patrones te permite construir bases rítmicas complejas con facilidad.</body-text>
+        <body-text data-key="posts[0].sections[3].content">La línea de tiempo de arreglos lo une todo y te da una vista general de todo tu proyecto. Arrastra, suelta y reordena secciones hasta que la estructura del tema te convenza.</body-text>
+        <heading level="2" data-key="posts[0].sections[4].content">Grabación: captura cada interpretación</heading>
+        <body-text data-key="posts[0].sections[5].content">El motor de grabación multipista de Echocraft admite hasta 64 pistas en los planes Studio Pro y Studio Max, así que tienes espacio de sobra para producciones con muchas capas. El comping de audio te permite unir las mejores tomas, y la grabación con punch-in corrige pequeños errores sin volver a grabar secciones enteras.</body-text>
+        <heading level="2" data-key="posts[0].sections[6].content">Instrumentos: un mundo de sonidos a tu alcance</heading>
+        <body-text data-key="posts[0].sections[7].content">De sintetizadores virtuales envolventes a cajas de ritmos contundentes, los instrumentos de Echocraft cubren todos los géneros y estilos. Nuestra biblioteca de samples incluye hasta 200 GB de sonidos grabados por profesionales, y los presets de instrumentos te ayudan a dar con el tono perfecto al instante.</body-text>
+        <heading level="2" data-key="posts[0].sections[8].content">Mezcla y masterización: pule tu sonido</heading>
+        <body-text data-key="posts[0].sections[9].content">Da forma a tu mezcla con precisión con las herramientas de EQ y compresión y añade carácter con el rack de efectos: reverbs, delays, modulación y mucho más. Cuando quieras cerrar el tema, la cadena de masterización y el analizador de loudness se aseguran de que tus temas cumplan los estándares profesionales de las plataformas de streaming.</body-text>
+        <heading level="2" data-key="posts[0].sections[10].content">Colaboración: crea en equipo, desde cualquier lugar</heading>
+        <body-text data-key="posts[0].sections[11].content">La música suena mejor en compañía. Con las sesiones de jam en tiempo real de Echocraft puedes tocar y producir con tu banda desde cualquier parte del mundo, como si estuvierais en la misma sala. Los proyectos compartidos, el historial de versiones y los comentarios y marcadores mantienen a todo el equipo en sintonía y las ideas en marcha.</body-text>
+        <heading level="2" data-key="posts[0].sections[12].content">Composición con IA: tu copiloto creativo</heading>
+        <body-text data-key="posts[0].sections[13].content">¿Te has atascado? Nuestras herramientas de IA te ayudan a encontrar nuevas ideas. El generador de melodías sugiere frases melódicas que encajan con la tonalidad y el ambiente de tu proyecto. El generador de progresiones de acordes crea bases armónicas, y el generador de patrones de batería crea grooves de cualquier género. Con la transferencia de estilo puedes incluso llevar tus temas a direcciones sonoras completamente nuevas.</body-text>
+        <heading level="2" data-key="posts[0].sections[14].content">Distribución: comparte tu música con el mundo</heading>
+        <body-text data-key="posts[0].sections[15].content">Cuando tu tema esté terminado, expórtalo en WAV, MP3 o FLAC. Con Studio Max puedes usar la distribución con un clic para publicar directamente en las principales plataformas de streaming, con el editor de metadatos del tema para que los créditos y los datos sean siempre correctos.</body-text>
+        <heading level="2" data-key="posts[0].sections[16].content">Empieza a crear hoy</heading>
+        <body-text data-key="posts[0].sections[17].content">Echocraft está pensado para crecer contigo, desde tus primeros experimentos hasta tus lanzamientos profesionales. Elige el plan que encaje con tu forma de trabajar y únete a los miles de músicos que han hecho de Echocraft su casa creativa.</body-text>
+      </content>
+      <cta>
+        <cta-text data-key="posts[0].cta.text">¿Quieres llevar tu producción musical al siguiente nivel?</cta-text>
+        <cta-button data-key="posts[0].cta.button">Empieza tu prueba gratuita</cta-button>
+      </cta>
+    </article>
+</body>
+</html>
