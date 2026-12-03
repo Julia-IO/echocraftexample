@@ -1,10 +1,10 @@
-// ECHOCRAFT Documentation Strings
+// Echocraft Documentation Strings
 // All documentation content is centralized here for easy export and localization
 
 export const docsStrings = {
   page: {
     title: "Documentation",
-    subtitle: "Everything you need to master ECHOCRAFT"
+    subtitle: "Everything you need to master Echocraft"
   },
 
   sections: [
@@ -15,13 +15,13 @@ export const docsStrings = {
       articles: [
         {
           id: "welcome",
-          title: "Welcome to ECHOCRAFT",
-          content: "ECHOCRAFT is your all-in-one cloud-based music production platform. Whether you're a solo artist or part of a collaborative studio, our tools are designed to bring your musical ideas to life."
+          title: "Welcome to Echocraft",
+          content: "Echocraft is your all-in-one cloud-based music production platform. Whether you're a solo artist or part of a collaborative studio, our tools are designed to bring your musical ideas to life."
         },
         {
           id: "account-setup",
           title: "Setting Up Your Account",
-          content: "Create your ECHOCRAFT account in minutes. Choose between Creator plans for individual musicians or Studio plans for teams. Each plan includes a free trial period to explore all features."
+          content: "Create your Echocraft account in minutes. Choose between Creator plans for individual musicians or Studio plans for teams. Each plan includes a free trial period to explore all features."
         },
         {
           id: "first-project",
@@ -178,7 +178,7 @@ export function generateDocsHTML(): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECHOCRAFT - Documentation Strings</title>
+  <title>Echocraft - Documentation Strings</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 0 auto; padding: 2rem; background: #0f172a; color: #e2e8f0; }
     h1 { color: #22d3ee; border-bottom: 2px solid #22d3ee; padding-bottom: 0.5rem; }
@@ -194,7 +194,7 @@ export function generateDocsHTML(): string {
   </style>
 </head>
 <body>
-  <h1>ECHOCRAFT Documentation Strings</h1>
+  <h1>Echocraft Documentation Strings</h1>
   <div class="meta">
     <p>Generated: ${new Date().toISOString()}</p>
     <p>Source Language: English (en-US)</p>

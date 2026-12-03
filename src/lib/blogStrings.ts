@@ -1,28 +1,28 @@
-// ECHOCRAFT Blog Localization Strings
+// Echocraft Blog Localization Strings
 // Blog content centralized for localization export
 
 export const blogStrings = {
   page: {
     title: "Blog",
-    subtitle: "Insights, tutorials, and updates from the ECHOCRAFT team"
+    subtitle: "Insights, tutorials, and updates from the Echocraft team"
   },
   
   posts: [
     {
       id: "unleash-creativity-echocraft",
       slug: "unleash-your-creativity-with-echocraft",
-      title: "Unleash Your Creativity: A Complete Guide to ECHOCRAFT's Powerful Features",
-      excerpt: "Discover how ECHOCRAFT's all-in-one music production platform can transform your creative workflow — from AI-assisted composition to professional mastering.",
-      author: "ECHOCRAFT Team",
+      title: "Unleash Your Creativity: A Complete Guide to Echocraft's Powerful Features",
+      excerpt: "Discover how Echocraft's all-in-one music production platform can transform your creative workflow — from AI-assisted composition to professional mastering.",
+      author: "Echocraft Team",
       date: "February 5, 2025",
       readTime: "8 min read",
       category: "Features",
-      heroAlt: "ECHOCRAFT Studio Interface",
+      heroAlt: "Echocraft Studio Interface",
       
       sections: [
         {
           type: "intro",
-          content: "Whether you're laying down your first beat or producing your hundredth track, ECHOCRAFT brings together everything you need in one seamless cloud-based platform. In this guide, we'll walk you through the features that make ECHOCRAFT the ultimate creative companion for modern musicians."
+          content: "Whether you're laying down your first beat or producing your hundredth track, Echocraft brings together everything you need in one seamless cloud-based platform. In this guide, we'll walk you through the features that make Echocraft the ultimate creative companion for modern musicians."
         },
         {
           type: "heading",
@@ -31,7 +31,7 @@ export const blogStrings = {
         },
         {
           type: "paragraph",
-          content: "At the heart of ECHOCRAFT lies a powerful suite of creation tools designed to capture your musical ideas as fast as they come. The MIDI Editor and Piano Roll provide intuitive interfaces for composing melodies and harmonies, while the Pattern Sequencer lets you build intricate rhythmic foundations with ease."
+          content: "At the heart of Echocraft lies a powerful suite of creation tools designed to capture your musical ideas as fast as they come. The MIDI Editor and Piano Roll provide intuitive interfaces for composing melodies and harmonies, while the Pattern Sequencer lets you build intricate rhythmic foundations with ease."
         },
         {
           type: "paragraph",
@@ -44,7 +44,7 @@ export const blogStrings = {
         },
         {
           type: "paragraph",
-          content: "ECHOCRAFT's Multitrack Recording engine supports up to 64 tracks in Studio Pro and Max plans, ensuring you have plenty of room for layered productions. Audio Comping makes it easy to stitch together the best takes, while Punch-In Recording lets you fix small mistakes without re-recording entire sections."
+          content: "Echocraft's Multitrack Recording engine supports up to 64 tracks in Studio Pro and Max plans, ensuring you have plenty of room for layered productions. Audio Comping makes it easy to stitch together the best takes, while Punch-In Recording lets you fix small mistakes without re-recording entire sections."
         },
         {
           type: "heading",
@@ -53,7 +53,7 @@ export const blogStrings = {
         },
         {
           type: "paragraph",
-          content: "From lush Virtual Synths to punchy Drum Machines, ECHOCRAFT's instrument library covers every genre and style. Our Sample Library includes up to 200 GB of professionally recorded sounds, and Instrument Presets help you dial in the perfect tone instantly."
+          content: "From lush Virtual Synths to punchy Drum Machines, Echocraft's instrument library covers every genre and style. Our Sample Library includes up to 200 GB of professionally recorded sounds, and Instrument Presets help you dial in the perfect tone instantly."
         },
         {
           type: "heading",
@@ -71,7 +71,7 @@ export const blogStrings = {
         },
         {
           type: "paragraph",
-          content: "Music is better together. ECHOCRAFT's Real-Time Jam Sessions let you play and produce with bandmates across the globe as if you were in the same room. Shared Projects, Version History, and Comments & Markers keep everyone aligned and creative ideas flowing."
+          content: "Music is better together. Echocraft's Real-Time Jam Sessions let you play and produce with bandmates across the globe as if you were in the same room. Shared Projects, Version History, and Comments & Markers keep everyone aligned and creative ideas flowing."
         },
         {
           type: "heading",
@@ -98,7 +98,7 @@ export const blogStrings = {
         },
         {
           type: "paragraph",
-          content: "ECHOCRAFT is designed to grow with you — from your first experiments to professional releases. Choose the plan that fits your workflow, and join thousands of musicians who've made ECHOCRAFT their creative home."
+          content: "Echocraft is designed to grow with you — from your first experiments to professional releases. Choose the plan that fits your workflow, and join thousands of musicians who've made Echocraft their creative home."
         }
       ],
       
@@ -167,7 +167,7 @@ export function generateBlogHTML(): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECHOCRAFT Blog - Localization Export</title>
+  <title>Echocraft Blog - Localization Export</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; background: #0f172a; color: #e2e8f0; }
     h1 { color: #22d3ee; border-bottom: 2px solid #22d3ee; padding-bottom: 0.5rem; }
@@ -190,7 +190,7 @@ export function generateBlogHTML(): string {
   </style>
 </head>
 <body>
-  <h1>ECHOCRAFT Blog - Localization Strings</h1>
+  <h1>Echocraft Blog - Localization Strings</h1>
   <div class="header-info">
     <p>Total posts: <span class="count">${posts.length}</span></p>
     <p>Generated: ${new Date().toISOString()}</p>

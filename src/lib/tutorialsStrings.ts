@@ -1,4 +1,4 @@
-// ECHOCRAFT Tutorials Strings
+// Echocraft Tutorials Strings
 // All tutorial content is centralized here for easy export and localization
 
 export const tutorialsStrings = {
@@ -91,7 +91,7 @@ export const tutorialsStrings = {
       category: "Intermediate",
       duration: "25 min",
       title: "Record Professional Vocals",
-      description: "Set up and record studio-quality vocals in ECHOCRAFT.",
+      description: "Set up and record studio-quality vocals in Echocraft.",
       steps: [
         {
           step: 1,
@@ -258,7 +258,7 @@ export function generateTutorialsHTML(): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECHOCRAFT - Tutorial Strings</title>
+  <title>Echocraft - Tutorial Strings</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 0 auto; padding: 2rem; background: #0f172a; color: #e2e8f0; }
     h1 { color: #22d3ee; border-bottom: 2px solid #22d3ee; padding-bottom: 0.5rem; }
@@ -273,7 +273,7 @@ export function generateTutorialsHTML(): string {
   </style>
 </head>
 <body>
-  <h1>ECHOCRAFT Tutorial Strings</h1>
+  <h1>Echocraft Tutorial Strings</h1>
   <div class="meta">
     <p>Generated: ${new Date().toISOString()}</p>
     <p>Source Language: English (en-US)</p>
