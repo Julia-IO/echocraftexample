@@ -7,10 +7,9 @@ export function CTA() {
   const { cta } = strings;
 
   return (
-    <section id="download" className="py-24 relative overflow-hidden">
+    <section id="download" className="market-section py-24 relative overflow-hidden">
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
+      <div className="absolute inset-0 bg-muted/30" />
 
       <div className="container relative z-10 mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">

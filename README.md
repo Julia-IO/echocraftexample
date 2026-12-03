@@ -297,3 +297,25 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Market design and translation workflow
+
+The shared design system is separate from translations. Colors, surfaces, typography, spacing, and contrast live in `src/index.css`; `src/lib/marketTheme.ts` selects the market styling whenever the visitor changes language.
+
+| GitHub locale folder | Website presentation |
+| --- | --- |
+| `en`, `en-US` | Night background, Pulse orange buttons, Wave accents |
+| `es`, `es-ES` | Arena light background, Marea teal accents |
+| `ja`, `ja-JP` | White/Mist surfaces, Wave deep accents, Noto Sans JP and increased line spacing |
+| `fr`, `de`, or other unspecified markets | Shared Night default until a market style is defined |
+
+The echo symbol, lowercase Latin wordmark, orange buttons with dark labels, and control geometry stay shared. Studio previews stay dark in every market. The design guide's illustrative offers, taxes, and extra content do not replace the site's existing product facts.
+
+1. Add a folder under `public/locales/<locale>/` in GitHub.
+2. Add translated `common.html`, `blog.html`, `docs.html`, and `tutorials.html`, preserving the source keys. These are content files, not stylesheet files; inline styles do not control the site.
+3. Merge the change and wait for it to sync to Lovable.
+4. **Publish the updated site.** A GitHub merge alone does not update the live deployment.
+5. In a private browser window, select the locale in the language dropdown and check the translated pages.
+
+Missing strings fall back to English while the selected market styling remains active. To define a new market palette, add central CSS tokens and a matching entry in the market resolver; never duplicate page layouts or place style rules in translated HTML.

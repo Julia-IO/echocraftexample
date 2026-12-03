@@ -1,9 +1,11 @@
-import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, useLayoutEffect } from 'react';
 import { strings as defaultStrings } from './strings';
 import { blogStrings as defaultBlogStrings } from './blogStrings';
 import { docsStrings as defaultDocsStrings } from './docsStrings';
 import { tutorialsStrings as defaultTutorialsStrings } from './tutorialsStrings';
 import { parseTranslationHTML, deepMerge } from './parseTranslationHTML';
+
+import { applyMarketTheme } from './marketTheme';
 
 type StringType = 'strings' | 'blog' | 'docs' | 'tutorials';
 const STRING_TYPES: StringType[] = ['strings', 'blog', 'docs', 'tutorials'];
@@ -93,6 +95,10 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<string>(() => {
     return localStorage.getItem(LOCALE_KEY) || 'en';
   });
+
+  useLayoutEffect(() => {
+    applyMarketTheme(locale);
+  }, [locale]);
 
   const [translations, setTranslations] = useState<Record<string, Partial<Record<StringType, any>>>>(() => loadAllTranslations());
 

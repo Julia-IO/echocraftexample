@@ -13,7 +13,7 @@ export function Pricing() {
     isPopular = false
   ) => (
     <div
-      className={`relative flex flex-col p-6 rounded-xl border transition-all duration-300 hover:shadow-lg ${
+      className={`relative flex flex-col p-6 rounded-lg border transition-all duration-300 hover:shadow-lg ${
         isPopular
           ? 'border-primary bg-card shadow-lg shadow-primary/10'
           : 'border-border bg-card hover:border-primary/50'
@@ -71,11 +71,9 @@ export function Pricing() {
   );
 
   return (
-    <section id="pricing" className="py-24 relative">
+    <section id="pricing" className="market-section py-24 relative">
       {/* Background Elements */}
       <div className="absolute inset-0 waveform-bg opacity-30" />
-      <div className="absolute top-1/2 left-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px]" />
-      <div className="absolute top-1/3 right-0 w-72 h-72 bg-secondary/10 rounded-full blur-[100px]" />
 
       <div className="container relative z-10 mx-auto px-4">
         {/* Section Header */}

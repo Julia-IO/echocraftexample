@@ -41,14 +41,13 @@ const sectionIcons: Record<string, React.ReactNode> = {
 
 export function BlogPost({ post }: BlogPostProps) {
   return (
-    <article className="gradient-border rounded-2xl overflow-hidden mb-8">
+    <article className="border-b border-border overflow-hidden mb-8">
       {/* Hero Section */}
-      <div className="relative h-64 md:h-80 bg-gradient-to-br from-primary/20 via-secondary/10 to-accent/20 flex items-center justify-center">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+      <div className="relative h-64 md:h-80 bg-muted/50 flex items-center justify-center">
         <div className="relative z-10 text-center px-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center animate-pulse">
-              <Music className="h-8 w-8 text-primary-foreground" />
+            <div className="h-16 w-16 rounded-lg bg-cta flex items-center justify-center animate-pulse">
+              <Music className="h-8 w-8 text-cta-foreground" />
             </div>
           </div>
           <p className="text-muted-foreground text-sm">{post.heroAlt}</p>
@@ -100,7 +99,7 @@ export function BlogPost({ post }: BlogPostProps) {
         </p>
 
         {/* Sections */}
-        <div className="prose prose-invert max-w-none">
+        <div className="max-w-none">
           {post.sections.map((section, index) => {
             if (section.type === 'intro') {
               return (
@@ -130,7 +129,7 @@ export function BlogPost({ post }: BlogPostProps) {
         </div>
 
         {/* CTA */}
-        <div className="mt-12 p-8 rounded-xl bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 border border-primary/20 text-center">
+        <div className="mt-12 py-8 border-t border-border text-center">
           <p className="text-xl font-semibold text-foreground mb-4">
             {post.cta.text}
           </p>

@@ -7,14 +7,11 @@ export function Hero() {
   const { brand, hero } = strings;
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <section className="market-hero relative flex items-center justify-center overflow-hidden pt-16">
       {/* Background Effects */}
-      <div className="absolute inset-0 waveform-bg opacity-50" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary/20 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
       
       {/* Content */}
-      <div className="container relative z-10 mx-auto px-4 py-20 text-center">
+      <div className="container relative z-10 mx-auto px-4 py-12 text-center">
         <div className="mx-auto max-w-4xl space-y-8">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-primary">
@@ -23,9 +20,9 @@ export function Hero() {
           </div>
 
           {/* Headline */}
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
-            <span className="text-foreground">{hero.headline.split(' ').slice(0, 2).join(' ')}</span>{' '}
-            <span className="gradient-text">{hero.headline.split(' ').slice(2).join(' ')}</span>
+          <h1 className="market-display font-display text-5xl sm:text-6xl font-semibold leading-tight text-foreground">
+            <span className="brand-wordmark block text-foreground mb-4">echocraft</span>
+            <span className="block text-2xl sm:text-3xl font-medium">{hero.headline}</span>
           </h1>
 
           {/* Subheadline */}
@@ -45,8 +42,8 @@ export function Hero() {
           </div>
 
           {/* Visual Element - Stylized DAW Interface Preview */}
-          <div className="relative mt-16 mx-auto max-w-5xl">
-            <div className="gradient-border p-1 rounded-xl overflow-hidden">
+          <div className="relative mt-8 mx-auto max-w-5xl">
+            <div className="studio-theme border border-border p-1 rounded-lg overflow-hidden">
               <div className="bg-card rounded-lg p-6 space-y-4">
                 {/* Mock DAW Header */}
                 <div className="flex items-center justify-between">
@@ -62,10 +59,10 @@ export function Hero() {
                 {/* Mock Tracks */}
                 <div className="space-y-2">
                 {[
-                    { name: 'Drums', color: 'bg-primary', bars: [85, 65, 90, 45, 80, 70, 95, 50] },
+                    { name: 'Drums', color: 'bg-secondary', bars: [85, 65, 90, 45, 80, 70, 95, 50] },
                     { name: 'Bass', color: 'bg-secondary', bars: [60, 80, 55, 85, 70, 90, 65, 75] },
-                    { name: 'Synth Lead', color: 'bg-primary/70', bars: [40, 90, 70, 85, 55, 75, 80, 60] },
-                    { name: 'Vocals', color: 'bg-secondary/70', bars: [0, 0, 75, 85, 90, 80, 70, 0] },
+                    { name: 'Synth Lead', color: 'bg-collaborator', bars: [40, 90, 70, 85, 55, 75, 80, 60] },
+                    { name: 'Vocals', color: 'bg-collaborator/70', bars: [0, 0, 75, 85, 90, 80, 70, 0] },
                   ].map((track, i) => (
                     <div key={track.name} className="flex items-center gap-4 animate-fade-in" style={{ animationDelay: `${i * 0.1}s` }}>
                       <div className="w-24 text-xs text-muted-foreground truncate">{track.name}</div>
@@ -85,7 +82,6 @@ export function Hero() {
             </div>
             
             {/* Glow effect */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 blur-3xl -z-10 opacity-50" />
           </div>
         </div>
       </div>

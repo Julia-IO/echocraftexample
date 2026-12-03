@@ -15,7 +15,7 @@ export function FeatureComparison() {
   const { comparison } = features;
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="market-section py-24 relative overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -26,7 +26,7 @@ export function FeatureComparison() {
 
         {/* Comparison Table */}
         <div className="max-w-6xl mx-auto overflow-x-auto">
-          <div className="gradient-border rounded-xl overflow-hidden">
+          <div className="gradient-border rounded-lg overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">

@@ -26,9 +26,8 @@ export function Pillars() {
   const { pillars } = strings;
 
   return (
-    <section id="features" className="py-24 relative overflow-hidden">
+    <section id="features" className="market-section py-24 relative overflow-hidden">
       {/* Background accent */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       
       <div className="container mx-auto px-4">
         {/* Section Header */}
@@ -42,13 +41,13 @@ export function Pillars() {
         </div>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="market-feature-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.items.map((pillar, index) => {
             const Icon = iconMap[pillar.id] || Music;
             return (
               <div
                 key={pillar.id}
-                className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 animate-fade-in"
+                className="group relative p-6 rounded-lg bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 animate-fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {/* Icon */}
@@ -65,7 +64,6 @@ export function Pillars() {
                 </p>
 
                 {/* Hover gradient */}
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
               </div>
             );
           })}

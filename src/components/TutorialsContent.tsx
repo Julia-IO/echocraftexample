@@ -4,9 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const categoryColors: Record<string, string> = {
-  "Beginner": "bg-green-500/20 text-green-400 border-green-500/30",
-  "Intermediate": "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
-  "Advanced": "bg-red-500/20 text-red-400 border-red-500/30",
+  "Beginner": "bg-success/10 text-success border-success/30",
+  "Intermediate": "bg-warning/10 text-warning border-warning/30",
+  "Advanced": "bg-destructive/10 text-destructive border-destructive/30",
 };
 
 export function TutorialsContent() {
@@ -17,8 +17,6 @@ export function TutorialsContent() {
     <section className="py-16 relative">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -41,15 +39,15 @@ export function TutorialsContent() {
           {tutorials.map((tutorial) => (
             <div
               key={tutorial.id}
-              className="gradient-border rounded-xl overflow-hidden"
+              className="gradient-border rounded-lg overflow-hidden"
             >
               <Accordion type="single" collapsible>
                 <AccordionItem value={tutorial.id} className="border-none">
                   <AccordionTrigger className="px-6 py-5 hover:no-underline hover:bg-card/50 transition-colors">
                     <div className="flex flex-col md:flex-row md:items-center gap-4 text-left w-full">
                       <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                          <Play className="h-5 w-5 text-primary-foreground" />
+                        <div className="h-12 w-12 rounded-lg bg-cta flex items-center justify-center">
+                          <Play className="h-5 w-5 text-cta-foreground" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2 mb-1">
