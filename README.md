@@ -1,6 +1,6 @@
 # EchoCraft Localization Hub
 
-> **About this project:** ECHOCRAFT is a fictional music production app company. It is not a real product. We use this website to run experiments on Zero Touch AI localization pipelines using [Black Ice](https://black-ice.ai).
+> **About this project:** Echocraft is a fictional music production app company. It is not a real product. We use this website to run experiments on Zero Touch AI localization pipelines using [Black Ice](https://black-ice.ai).
 
 I am going to create a fake website for a fake brand called ECHOCRAF.
 
@@ -18,7 +18,7 @@ Where ideas become sound.
 
 Positioning:
 
-ECHOCRAFT is a cloud-based music creation and collaboration platform that blends AI-assisted composition, virtual instruments, recording, mixing, and real-time collaboration into one ecosystem.
+Echocraft is a cloud-based music creation and collaboration platform that blends AI-assisted composition, virtual instruments, recording, mixing, and real-time collaboration into one ecosystem.
 
 Think: digital studio + AI co-composer + band workspace.
 

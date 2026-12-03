@@ -1,4 +1,4 @@
-# ECHOCRAFT locales
+# Echocraft locales
 
 Four modular translation files (namespaces), one folder per locale:
 

@@ -1,9 +1,9 @@
-// ECHOCRAFT Localization Strings
+// Echocraft Localization Strings
 // All text content is centralized here for easy export and localization
 
 export const strings = {
   brand: {
-    name: "ECHOCRAFT",
+    name: "Echocraft",
     tagline: "Where ideas become sound.",
     positioning: "A cloud-based music creation and collaboration platform that blends AI-assisted composition, virtual instruments, recording, mixing, and real-time collaboration into one ecosystem."
   },
@@ -186,7 +186,7 @@ export const strings = {
 
   features: {
     sectionTitle: "Powerful Features for Every Creator",
-    sectionSubtitle: "From your first beat to your thousandth track, ECHOCRAFT grows with you.",
+    sectionSubtitle: "From your first beat to your thousandth track, Echocraft grows with you.",
     comparison: {
       title: "Feature Comparison",
       headers: {
@@ -221,7 +221,7 @@ export const strings = {
 
   cta: {
     headline: "Ready to Create Your Next Masterpiece?",
-    subheadline: "Join thousands of musicians and producers who trust ECHOCRAFT for their music production.",
+    subheadline: "Join thousands of musicians and producers who trust Echocraft for their music production.",
     button: "Start Your Free Trial"
   },
 
@@ -249,7 +249,7 @@ export const strings = {
         links: ["Privacy Policy", "Terms of Service", "Cookie Policy"]
       }
     },
-    copyright: "© 2025 ECHOCRAFT. All rights reserved.",
+    copyright: "© 2025 Echocraft. All rights reserved.",
     marketNotice: "Some features may not be available in all regions. Distribution feature availability varies by country. Certain sound packs are licensed for specific regions only. AI Style Transfer may be disabled in selected markets."
   },
 
@@ -296,7 +296,7 @@ export function generateStringsHTML(): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECHOCRAFT - Localization Strings</title>
+  <title>Echocraft - Localization Strings</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 0 auto; padding: 2rem; background: #0f172a; color: #e2e8f0; }
     h1 { color: #22d3ee; border-bottom: 2px solid #22d3ee; padding-bottom: 0.5rem; }
@@ -311,7 +311,7 @@ export function generateStringsHTML(): string {
   </style>
 </head>
 <body>
-  <h1>ECHOCRAFT Localization Strings</h1>
+  <h1>Echocraft Localization Strings</h1>
   <div class="header-info">
     <p>Total strings: <span class="count">${flatStrings.length}</span></p>
     <p>Generated: ${new Date().toISOString()}</p>

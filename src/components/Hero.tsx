@@ -52,7 +52,7 @@ export function Hero() {
                     <div className="w-3 h-3 rounded-full bg-accent/80" />
                     <div className="w-3 h-3 rounded-full bg-primary/60" />
                   </div>
-                  <div className="text-sm text-muted-foreground font-mono">ECHOCRAFT Studio</div>
+                  <div className="text-sm text-muted-foreground font-mono">Echocraft Studio</div>
                   <div className="w-16" />
                 </div>
                 
