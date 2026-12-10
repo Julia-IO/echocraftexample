@@ -1,42 +1,20 @@
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import type { BlogArticle } from "@/lib/blogLoader";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, User, Music, Mic2, Sliders, Users, Sparkles, Share2 } from "lucide-react";
 
-interface BlogSection {
-  type: string;
-  content: string;
-  level?: number;
-}
-
-interface BlogPostData {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  author: string;
-  date: string;
-  readTime: string;
-  category: string;
-  heroAlt: string;
-  sections: BlogSection[];
-  cta: {
-    text: string;
-    button: string;
-  };
-}
-
 interface BlogPostProps {
-  post: BlogPostData;
+  post: BlogArticle;
 }
 
 const sectionIcons: Record<string, React.ReactNode> = {
-  "Creation Tools That Flow With Your Ideas": <Music className="h-6 w-6 text-primary" />,
-  "Recording: Capture Every Performance": <Mic2 className="h-6 w-6 text-primary" />,
-  "Instruments: A World of Sound at Your Fingertips": <Music className="h-6 w-6 text-primary" />,
-  "Mixing & Mastering: Polish Your Sound": <Sliders className="h-6 w-6 text-primary" />,
-  "Collaboration: Create Together, Anywhere": <Users className="h-6 w-6 text-primary" />,
-  "AI Composition: Your Creative Co-Pilot": <Sparkles className="h-6 w-6 text-primary" />,
-  "Distribution: Share Your Music With the World": <Share2 className="h-6 w-6 text-primary" />,
+  music: <Music className="h-6 w-6 text-primary" />,
+  mic: <Mic2 className="h-6 w-6 text-primary" />,
+  sliders: <Sliders className="h-6 w-6 text-primary" />,
+  users: <Users className="h-6 w-6 text-primary" />,
+  sparkles: <Sparkles className="h-6 w-6 text-primary" />,
+  share: <Share2 className="h-6 w-6 text-primary" />,
 };
 
 export function BlogPost({ post }: BlogPostProps) {
@@ -108,8 +86,8 @@ export function BlogPost({ post }: BlogPostProps) {
                 </p>
               );
             }
-            if (section.type === 'heading' && section.level === 2) {
-              const icon = sectionIcons[section.content];
+            if (section.type === 'heading') {
+              const icon = section.icon ? sectionIcons[section.icon] : null;
               return (
                 <h2 key={index} className="flex items-center gap-3 font-display text-2xl font-bold text-foreground mt-10 mb-4">
                   {icon}
@@ -133,8 +111,8 @@ export function BlogPost({ post }: BlogPostProps) {
           <p className="text-xl font-semibold text-foreground mb-4">
             {post.cta.text}
           </p>
-          <Button size="lg" className="glow-primary">
-            {post.cta.button}
+          <Button size="lg" asChild>
+            <Link to="/#pricing">{post.cta.button}</Link>
           </Button>
         </div>
       </div>

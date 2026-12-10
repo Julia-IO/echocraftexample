@@ -7,107 +7,11 @@ export const blogStrings = {
     subtitle: "Insights, tutorials, and updates from the Echocraft team"
   },
   
-  posts: [
-    {
-      id: "unleash-creativity-echocraft",
-      slug: "unleash-your-creativity-with-echocraft",
-      title: "Unleash Your Creativity: A Complete Guide to Echocraft's Powerful Features",
-      excerpt: "Discover how Echocraft's all-in-one music production platform can transform your creative workflow — from AI-assisted composition to professional mastering.",
-      author: "Echocraft Team",
-      date: "February 5, 2025",
-      readTime: "8 min read",
-      category: "Features",
-      heroAlt: "Echocraft Studio Interface",
-      
-      sections: [
-        {
-          type: "intro",
-          content: "Whether you're laying down your first beat or producing your hundredth track, Echocraft brings together everything you need in one seamless cloud-based platform. In this guide, we'll walk you through the features that make Echocraft the ultimate creative companion for modern musicians."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Creation Tools That Flow With Your Ideas"
-        },
-        {
-          type: "paragraph",
-          content: "At the heart of Echocraft lies a powerful suite of creation tools designed to capture your musical ideas as fast as they come. The MIDI Editor and Piano Roll provide intuitive interfaces for composing melodies and harmonies, while the Pattern Sequencer lets you build intricate rhythmic foundations with ease."
-        },
-        {
-          type: "paragraph",
-          content: "The Arrangement Timeline ties everything together, giving you a bird's-eye view of your entire project. Drag, drop, and rearrange sections until your song structure feels just right."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Recording: Capture Every Performance"
-        },
-        {
-          type: "paragraph",
-          content: "Echocraft's Multitrack Recording engine supports up to 64 tracks in Studio Pro and Max plans, ensuring you have plenty of room for layered productions. Audio Comping makes it easy to stitch together the best takes, while Punch-In Recording lets you fix small mistakes without re-recording entire sections."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Instruments: A World of Sound at Your Fingertips"
-        },
-        {
-          type: "paragraph",
-          content: "From lush Virtual Synths to punchy Drum Machines, Echocraft's instrument library covers every genre and style. Our Sample Library includes up to 200 GB of professionally recorded sounds, and Instrument Presets help you dial in the perfect tone instantly."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Mixing & Mastering: Polish Your Sound"
-        },
-        {
-          type: "paragraph",
-          content: "Shape your mix with precision using our EQ & Compression tools, then add character with the Effects Rack — featuring reverbs, delays, modulation, and more. When you're ready to finalize, the Mastering Chain and Loudness Analyzer ensure your tracks meet professional streaming standards."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Collaboration: Create Together, Anywhere"
-        },
-        {
-          type: "paragraph",
-          content: "Music is better together. Echocraft's Real-Time Jam Sessions let you play and produce with bandmates across the globe as if you were in the same room. Shared Projects, Version History, and Comments & Markers keep everyone aligned and creative ideas flowing."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "AI Composition: Your Creative Co-Pilot"
-        },
-        {
-          type: "paragraph",
-          content: "Stuck in a creative rut? Our AI-powered tools can spark new ideas. The Melody Generator suggests melodic phrases that match your project's key and mood. The Chord Progression Generator builds harmonic foundations, while the Drum Pattern Generator creates grooves across any genre. Style Transfer even lets you reimagine your tracks in entirely new sonic directions."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Distribution: Share Your Music With the World"
-        },
-        {
-          type: "paragraph",
-          content: "When your masterpiece is complete, export in WAV, MP3, or FLAC formats. Studio Max users can take advantage of One-Click Distribution to publish directly to major streaming platforms, complete with the Track Metadata Editor to ensure your credits and details are always accurate."
-        },
-        {
-          type: "heading",
-          level: 2,
-          content: "Start Creating Today"
-        },
-        {
-          type: "paragraph",
-          content: "Echocraft is designed to grow with you — from your first experiments to professional releases. Choose the plan that fits your workflow, and join thousands of musicians who've made Echocraft their creative home."
-        }
-      ],
-      
-      cta: {
-        text: "Ready to transform your music production?",
-        button: "Start Your Free Trial"
-      }
-    }
-  ],
+  labels: {
+    readMore: "Read article",
+    backToBlog: "Back to blog",
+    notFound: "This article doesn't exist."
+  },
 
   download: {
     buttonText: "Download Blog Content",
@@ -118,50 +22,8 @@ export const blogStrings = {
 
 // Generate HTML export of blog content with semantic tags
 export function generateBlogHTML(): string {
-  const { page, posts } = blogStrings;
+  const { page, labels } = blogStrings;
   
-  let postsHTML = '';
-  
-  posts.forEach((post, index) => {
-    let sectionsHTML = '';
-    
-    post.sections.forEach((section, sIdx) => {
-      switch (section.type) {
-        case 'intro':
-          sectionsHTML += `
-        <intro data-key="posts[${index}].sections[${sIdx}].content">${escapeHTML(section.content)}</intro>`;
-          break;
-        case 'heading':
-          sectionsHTML += `
-        <heading level="${section.level}" data-key="posts[${index}].sections[${sIdx}].content">${escapeHTML(section.content)}</heading>`;
-          break;
-        case 'paragraph':
-          sectionsHTML += `
-        <body-text data-key="posts[${index}].sections[${sIdx}].content">${escapeHTML(section.content)}</body-text>`;
-          break;
-      }
-    });
-    
-    postsHTML += `
-    <article id="${post.id}">
-      <post-title data-key="posts[${index}].title">${escapeHTML(post.title)}</post-title>
-      <excerpt data-key="posts[${index}].excerpt">${escapeHTML(post.excerpt)}</excerpt>
-      <post-meta>
-        <author data-key="posts[${index}].author">${escapeHTML(post.author)}</author>
-        <date data-key="posts[${index}].date">${escapeHTML(post.date)}</date>
-        <read-time data-key="posts[${index}].readTime">${escapeHTML(post.readTime)}</read-time>
-        <category data-key="posts[${index}].category">${escapeHTML(post.category)}</category>
-        <hero-alt data-key="posts[${index}].heroAlt">${escapeHTML(post.heroAlt)}</hero-alt>
-      </post-meta>
-      <content>${sectionsHTML}
-      </content>
-      <cta>
-        <cta-text data-key="posts[${index}].cta.text">${escapeHTML(post.cta.text)}</cta-text>
-        <cta-button data-key="posts[${index}].cta.button">${escapeHTML(post.cta.button)}</cta-button>
-      </cta>
-    </article>`;
-  });
-
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -192,7 +54,7 @@ export function generateBlogHTML(): string {
 <body>
   <h1>Echocraft Blog - Localization Strings</h1>
   <div class="header-info">
-    <p>Total posts: <span class="count">${posts.length}</span></p>
+    <p>Articles live one per file in blogs/&lt;slug&gt;.html</p>
     <p>Generated: ${new Date().toISOString()}</p>
     <p>Source Language: English (en-US)</p>
     <p>Format: Semantic tags (post-title, heading, body-text, intro, excerpt, post-meta, cta)</p>
@@ -202,7 +64,11 @@ export function generateBlogHTML(): string {
     <post-title data-key="page.title">${escapeHTML(page.title)}</post-title>
     <subtitle data-key="page.subtitle">${escapeHTML(page.subtitle)}</subtitle>
   </page-header>
-  ${postsHTML}
+  <labels>
+    <cta-text data-key="labels.readMore">${escapeHTML(labels.readMore)}</cta-text>
+    <cta-text data-key="labels.backToBlog">${escapeHTML(labels.backToBlog)}</cta-text>
+    <cta-text data-key="labels.notFound">${escapeHTML(labels.notFound)}</cta-text>
+  </labels>
 </body>
 </html>`;
 }

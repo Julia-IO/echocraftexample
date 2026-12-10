@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LocaleProvider } from "@/lib/localeContext";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
+import BlogArticle from "./pages/BlogArticle";
 import Documentation from "./pages/Documentation";
 import Tutorials from "./pages/Tutorials";
 import NotFound from "./pages/NotFound";
@@ -22,6 +23,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogArticle />} />
             <Route path="/docs" element={<Documentation />} />
             <Route path="/tutorials" element={<Tutorials />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
