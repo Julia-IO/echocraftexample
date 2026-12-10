@@ -1,0 +1,12 @@
+{
+  "sourceDir": "public/locales/en/blogs",
+  "targetPathTemplate": "public/locales/{locale}/blogs/{slug}.html",
+  "includeModified": false,
+  "skipExistingOnPush": true,
+  "model": "claude-opus-5-5",
+  "markets": [
+    { "locale": "es-ES", "blackIceLocale": "es-es", "name": "Spain (Spanish)" },
+    { "locale": "ja-JP", "blackIceLocale": "ja-jp", "name": "Japan (Japanese)" }
+  ],
+  "labels": ["market-rewrite", "needs-review"]
+}

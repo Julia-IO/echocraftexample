@@ -1,0 +1,216 @@
+name: Market rewrite (blog)
+
+# New English article in public/locales/en/blogs/ → one PR with a market version per target market.
+# Markets, model and options: .github/market-rewrite.config.json
+# Rewriting instructions:     .github/prompts/market-rewrite.md
+# How to run / review:         README.md → "Market rewrite workflow"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/locales/en/blogs/*.html"
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: "Article slug(s), comma-separated (e.g. unleash-your-creativity). Existing market files are overwritten."
+        required: true
+      markets:
+        description: "Market locale(s), comma-separated (e.g. ja-JP). Empty = all configured markets."
+        required: false
+        default: ""
+
+concurrency:
+  group: market-rewrite-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    # Never react to this workflow's own commits
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.detect.outputs.matrix }}
+      slugs: ${{ steps.detect.outputs.slugs }}
+      has_work: ${{ steps.detect.outputs.has_work }}
+      model: ${{ steps.model.outputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: detect
+        run: python3 scripts/market-rewrite/detect.py
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          INPUT_BLOCKS: ${{ inputs.blocks }}
+          INPUT_MARKETS: ${{ inputs.markets }}
+      - id: model
+        run: echo "model=$(python3 -c 'import json;print(json.load(open(".github/market-rewrite.config.json"))["model"])')" >> "$GITHUB_OUTPUT"
+
+  rewrite:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # Anthropic workload identity federation (no stored API key)
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    name: rewrite ${{ matrix.slug }} → ${{ matrix.locale }}
+    env:
+      SLUG: ${{ matrix.slug }}
+      LOCALE: ${{ matrix.locale }}
+      BLACK_ICE_API_KEY: ${{ secrets.BLACK_ICE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render Black Ice MCP config
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          content = open(".github/mcp/black-ice.json").read().replace("${BLACK_ICE_API_KEY}", os.environ["BLACK_ICE_API_KEY"])
+          fd = os.open("/tmp/black-ice-mcp.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+          os.write(fd, content.encode()); os.close(fd)
+          PYEOF
+
+      - name: Prepare (structural skeleton + prompt)
+        id: prep
+        run: python3 scripts/market-rewrite/prepare.py "$SLUG" "$LOCALE"
+
+      - name: Rewrite with Claude (Black Ice + web search)
+        uses: anthropics/claude-code-action@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Workload identity federation: identifiers, not secrets. Rule: echocraftexample-gha
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          anthropic_organization_id: cda112b5-5618-4b2a-9047-0a041a115c1a
+          anthropic_service_account_id: svac_01CHrMYLBJHkZkAXLJ2P8eZp
+          anthropic_workspace_id: wrkspc_01XLfYZfSo186ciVyFN11jM2
+          prompt: ${{ steps.prep.outputs.prompt }}
+          claude_args: |
+            --model ${{ needs.plan.outputs.model }}
+            --max-turns 80
+            --mcp-config /tmp/black-ice-mcp.json
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,mcp__black-ice__get_market_profile,mcp__black-ice__list_classes,mcp__black-ice__list_concepts,mcp__black-ice__check_term,mcp__black-ice__check_market_availability,mcp__black-ice__validate_translation"
+
+      - name: Validate
+        id: validate
+        run: python3 scripts/market-rewrite/validate.py "$SLUG" "$LOCALE"
+
+      - name: Prepare fix-up prompt
+        id: prepfix
+        if: steps.validate.outputs.passed != 'true'
+        run: python3 scripts/market-rewrite/prepare.py "$SLUG" "$LOCALE" --fix
+
+      - name: Fix validation failures with Claude
+        if: steps.validate.outputs.passed != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          anthropic_organization_id: cda112b5-5618-4b2a-9047-0a041a115c1a
+          anthropic_service_account_id: svac_01CHrMYLBJHkZkAXLJ2P8eZp
+          anthropic_workspace_id: wrkspc_01XLfYZfSo186ciVyFN11jM2
+          prompt: ${{ steps.prepfix.outputs.prompt }}
+          claude_args: |
+            --model ${{ needs.plan.outputs.model }}
+            --max-turns 40
+            --mcp-config /tmp/black-ice-mcp.json
+            --allowedTools "Read,Write,Edit,Glob,Grep,mcp__black-ice__get_market_profile,mcp__black-ice__list_concepts,mcp__black-ice__check_term,mcp__black-ice__check_market_availability,mcp__black-ice__validate_translation"
+
+      - name: Re-validate
+        if: steps.validate.outputs.passed != 'true'
+        run: python3 scripts/market-rewrite/validate.py "$SLUG" "$LOCALE"
+
+      - name: Upload result, intent map, SEO research and validation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewrite-${{ matrix.slug }}-${{ matrix.locale }}
+          path: |
+            market-rewrite-work/${{ matrix.slug }}/${{ matrix.locale }}/
+            public/locales/${{ matrix.locale }}/blogs/${{ matrix.slug }}.html
+          if-no-files-found: warn
+
+      - name: Fail this market if validation failed
+        run: |
+          python3 -c 'import json,sys; v=json.load(open("market-rewrite-work/'"$SLUG/$LOCALE"'/validation.json")); sys.exit(0 if v["passed"] else 1)'
+
+  pull-request:
+    needs: [plan, rewrite]
+    if: always() && needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJson(needs.plan.outputs.slugs) }}
+    name: pull request ${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rewrite-${{ matrix.slug }}-*
+          merge-multiple: true
+          path: results
+
+      - name: Collect passing markets and write PR description
+        id: assemble
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: python3 scripts/market-rewrite/assemble_pr.py "$SLUG" results /tmp/pr-body.md
+
+      - name: Stop if no market passed
+        if: steps.assemble.outputs.passed_markets == ''
+        env:
+          SLUG: ${{ matrix.slug }}
+          FAILED: ${{ steps.assemble.outputs.failed_markets }}
+        run: |
+          echo "::error::No market version of $SLUG passed validation (failed: $FAILED). See the rewrite jobs' artifacts."
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Site still builds and tests pass
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLUG: ${{ matrix.slug }}
+          PASSED: ${{ steps.assemble.outputs.passed_markets }}
+          FAILED: ${{ steps.assemble.outputs.failed_markets }}
+        run: |
+          branch="market-rewrite/${SLUG}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          for loc in ${PASSED//,/ }; do git add "public/locales/$loc/blogs/$SLUG.html"; done
+          git commit -m "Market rewrite: $SLUG ($PASSED)"
+          git push origin "$branch"
+          for label in $(python3 -c 'import json;print(" ".join(json.load(open(".github/market-rewrite.config.json"))["labels"]))'); do
+            gh label create "$label" --color 5319e7 --force >/dev/null
+          done
+          labels=$(python3 -c 'import json;print(",".join(json.load(open(".github/market-rewrite.config.json"))["labels"]))')
+          gh pr create --base main --head "$branch" \
+            --title "Market rewrite: $SLUG ($PASSED)" \
+            --body-file /tmp/pr-body.md --label "$labels"
+          if [ -n "$FAILED" ]; then
+            echo "::error::Markets that failed validation and were left out: $FAILED"
+            exit 1
+          fi

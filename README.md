@@ -319,3 +319,54 @@ The echo symbol, lowercase Latin wordmark, orange buttons with dark labels, and 
 5. In a private browser window, select the locale in the language dropdown and check the translated pages.
 
 Missing strings fall back to English while the selected market styling remains active. To define a new market palette, add central CSS tokens and a matching entry in the market resolver; never duplicate page layouts or place style rules in translated HTML.
+
+## Market rewrite workflow (blog)
+
+When a **new English article** lands on `main` in `public/locales/en/blogs/<slug>.html`, the
+`Market rewrite (blog)` GitHub Action writes a version of it for every target market and opens **one pull request
+per article**, labeled `market-rewrite` and `needs-review`.
+
+It is a market rewrite, not a translation: same intent and page structure, local cultural references, market SEO
+keywords, and only plans and features that Black Ice marks as available in that market. Unavailable ones are removed and
+the sentence is rewritten. Black Ice terminology and the market profile are mandatory.
+
+| What | Where |
+|---|---|
+| Target markets, model, options | `.github/market-rewrite.config.json` |
+| Rewriting instructions (tune freely) | `.github/prompts/market-rewrite.md` (fix-up pass: `market-rewrite-fix.md`) |
+| Black Ice MCP server | `.github/mcp/black-ice.json` |
+| Workflow | `.github/workflows/market-rewrite.yml` |
+| Deterministic scripts (detect, structure, validation, PR body) | `scripts/market-rewrite/` |
+
+### Trigger
+- **Automatic:** push a new file to `public/locales/en/blogs/` on `main`. Only *added* articles are processed
+  (`includeModified: false`), and a market that already has a file for that slug is skipped, so hand-edited
+  versions are never overwritten.
+- **Manual rerun:** GitHub → Actions → *Market rewrite (blog)* → *Run workflow*. Enter the slug(s), e.g.
+  `unleash-your-creativity`, and optionally the market(s), e.g. `ja-JP`. A manual run **overwrites** existing market files
+  (in the PR, not on `main`).
+
+### What happens per article × market
+1. The English file's structure (elements, order, attributes) is extracted as a hard contract.
+2. Claude writes an intent map, loads the Black Ice market profile, checks availability and terms, researches local
+   search keywords on the web, and rewrites the article.
+3. A script (no model) validates: identical structure, `data-slug` and `lang`, no `not_available` plan/feature
+   (Black Ice), no forbidden terms (`validate_translation`), no leftover source-market references. On failure,
+   Claude gets one fix-up pass, then it is validated again.
+4. Markets that pass go into the PR; markets that fail are listed in the PR description and the run is marked failed.
+   The site's tests and build must pass before the PR is opened.
+
+### Review
+The PR description shows, per market: removed plans/features and why, cultural references replaced, chosen
+keywords with sources, terms not found in Black Ice, and points for human review. The full intent map, SEO research
+and validation results are artifacts on the workflow run. Merging publishes the versions after the next deploy.
+
+Known limit: the unavailable-feature scan matches Black Ice names and approved terms. A reworded mention
+(e.g. "sesiones de jam" for *Jam Session*) is caught only through the concepts the model reports, so reviewers
+should still read the "Removed" list against the text.
+
+### Setup (one time)
+- Secret `BLACK_ICE_API_KEY`: Black Ice API key.
+- Variable `ANTHROPIC_FEDERATION_RULE_ID`: the Anthropic federation rule for this repo (rule `echocraftexample-gha`,
+  subject `repo:Julia-IO/echocraftexample:ref:refs/heads/main`). No Anthropic API key is stored.
+- Settings → Actions → General → *Allow GitHub Actions to create and approve pull requests* must be on.
