@@ -6,6 +6,7 @@
 """
 import json
 import os
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 
@@ -150,13 +151,19 @@ class BlackIce:
         self._initialize()
 
     def _post(self, payload):
-        headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+        # A named User-Agent is required: Black Ice's Cloudflare blocks Python's default one (error 1010)
+        headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+                   "User-Agent": "echocraft-market-rewrite-validator/1.0"}
         headers.update(self.headers)
         if self.session:
             headers["Mcp-Session-Id"] = self.session
             headers["MCP-Protocol-Version"] = self.protocol
         req = urllib.request.Request(self.url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        try:
+            resp = urllib.request.urlopen(req, timeout=60)
+        except urllib.error.HTTPError as e:
+            raise RuntimeError("Black Ice HTTP %s: %s" % (e.code, e.read()[:300].decode("utf-8", "replace")))
+        with resp:
             sid = resp.headers.get("Mcp-Session-Id")
             if sid:
                 self.session = sid
