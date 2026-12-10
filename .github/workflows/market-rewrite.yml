@@ -181,11 +181,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Site still builds and tests pass
+        # npm install, not npm ci: the repo is maintained with Bun (Lovable), so package-lock.json can lag behind
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm test
           npm run build
 
