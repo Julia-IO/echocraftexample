@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# market-rewrite workflow scratch output
+market-rewrite-work/

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "black-ice": {
+      "type": "http",
+      "url": "https://mcp.black-ice.ai/mcp",
+      "headers": {
+        "x-api-key": "${BLACK_ICE_API_KEY}"
+      }
+    }
+  }
+}
