@@ -35,7 +35,11 @@ def main():
         wd = os.path.join(results, "market-rewrite-work", slug, loc)
         val = load(os.path.join(wd, "validation.json"))
         if val is None:
-            continue  # this market was not part of the run
+            if not os.path.isdir(wd):
+                continue  # this market was not part of the run
+            # the market ran but stopped before validation (e.g. the Claude step failed)
+            val = {"passed": False, "checks": [{"name": "rewrite", "passed": False,
+                                                "problems": ["The rewrite step did not finish; see the run log."]}], "warnings": []}
         rel = target_path(cfg, loc, slug)
         ok = bool(val.get("passed")) and os.path.exists(os.path.join(results, rel))
         if ok:
