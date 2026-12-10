@@ -19,6 +19,10 @@ on:
         description: "Market locale(s), comma-separated (e.g. ja-JP). Empty = all configured markets."
         required: false
         default: ""
+      skip_existing:
+        description: "Skip markets that already have a file for the article (used by the automatic push run)."
+        type: boolean
+        default: false
 
 concurrency:
   group: market-rewrite-${{ github.ref }}
@@ -26,11 +30,12 @@ concurrency:
 
 jobs:
   plan:
-    # Never react to this workflow's own commits
-    if: github.actor != 'github-actions[bot]'
+    # Never react to bot pushes. Bot-started manual runs are allowed: a push hands over to one (see below).
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: write # to start the manual run on push
     outputs:
       matrix: ${{ steps.detect.outputs.matrix }}
       slugs: ${{ steps.detect.outputs.slugs }}
@@ -48,12 +53,24 @@ jobs:
           AFTER: ${{ github.sha }}
           INPUT_BLOCKS: ${{ inputs.blocks }}
           INPUT_MARKETS: ${{ inputs.markets }}
+          INPUT_SKIP_EXISTING: ${{ inputs.skip_existing }}
+      # claude-code-action does not support the push event, so a push only detects new articles
+      # and hands them to a workflow_dispatch run of this same workflow (which does the work).
+      - name: Hand over to a manual run
+        if: github.event_name == 'push' && steps.detect.outputs.has_work == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUGS: ${{ steps.detect.outputs.slugs }}
+        run: |
+          blocks=$(python3 -c 'import json,os;print(",".join(json.loads(os.environ["SLUGS"])))')
+          gh workflow run market-rewrite.yml --ref main -f blocks="$blocks" -f skip_existing=true
+          echo "::notice::Started the market rewrite for: $blocks (see the next 'Market rewrite (blog)' run)"
       - id: model
         run: echo "model=$(python3 -c 'import json;print(json.load(open(".github/market-rewrite.config.json"))["model"])')" >> "$GITHUB_OUTPUT"
 
   rewrite:
     needs: plan
-    if: needs.plan.outputs.has_work == 'true'
+    if: needs.plan.outputs.has_work == 'true' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -144,7 +161,7 @@ jobs:
 
   pull-request:
     needs: [plan, rewrite]
-    if: always() && needs.plan.outputs.has_work == 'true'
+    if: always() && needs.plan.outputs.has_work == 'true' && github.event_name != 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write

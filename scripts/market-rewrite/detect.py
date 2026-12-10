@@ -4,7 +4,8 @@ push:              English articles ADDED between BEFORE and AFTER (plus MODIFIE
                    config.includeModified). Markets that already have a file are skipped
                    (config.skipExistingOnPush), so hand-made versions are never overwritten.
 workflow_dispatch: INPUT_BLOCKS (comma-separated slugs or paths, required) x INPUT_MARKETS
-                   (comma-separated locales, empty = all). Existing market files ARE rewritten.
+                   (comma-separated locales, empty = all). Existing market files ARE rewritten,
+                   unless INPUT_SKIP_EXISTING=true (set by the automatic hand-over from a push).
 
 Outputs (GITHUB_OUTPUT): matrix, slugs, has_work
 """
@@ -38,6 +39,7 @@ def main():
         if not raw:
             raise SystemExit("workflow_dispatch needs the 'blocks' input (article slugs, comma-separated)")
         slugs = [slug_of(b) if b.endswith(".html") else b for b in raw]
+        skip_existing = os.environ.get("INPUT_SKIP_EXISTING", "").lower() == "true"
         wanted = [m.strip().lower() for m in os.environ.get("INPUT_MARKETS", "").split(",") if m.strip()]
         if wanted:
             markets = [m for m in markets if m["locale"].lower() in wanted]

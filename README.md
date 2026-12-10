@@ -342,6 +342,8 @@ the sentence is rewritten. Black Ice terminology and the market profile are mand
 - **Automatic:** push a new file to `public/locales/en/blogs/` on `main`. Only *added* articles are processed
   (`includeModified: false`), and a market that already has a file for that slug is skipped, so hand-edited
   versions are never overwritten.
+  Technically, the push run only detects the article and starts a *manual* run of the same workflow
+  (`claude-code-action` doesn't support push events), so you'll see two runs; the second one does the work.
 - **Manual rerun:** GitHub → Actions → *Market rewrite (blog)* → *Run workflow*. Enter the slug(s), e.g.
   `unleash-your-creativity`, and optionally the market(s), e.g. `ja-JP`. A manual run **overwrites** existing market files
   (in the PR, not on `main`).
